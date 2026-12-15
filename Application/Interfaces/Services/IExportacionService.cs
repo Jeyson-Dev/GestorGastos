@@ -6,5 +6,7 @@ namespace Application.Interfaces.Services
 {
     public interface IExportacionService
     {
+        // Devuelve el archivo como bytes, listo para que el Controller lo entregue como descarga
+        Task<byte[]> ExportarExcelAsync(int usuarioId);
     }
 }
