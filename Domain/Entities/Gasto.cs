@@ -37,5 +37,20 @@ namespace Domain.Entities
             UsuarioId = usuarioId;
             Descripcion = descripcion;
         }
+
+        public void Actualizar(decimal monto, DateTime fecha, int categoriaId,
+                                int metodoPagoId, string? descripcion)
+        {
+            if (monto <= 0)
+                throw new ArgumentException("El monto debe ser positivo");
+            if (fecha > DateTime.Now)
+                throw new ArgumentException("La fecha no puede ser futura");
+
+            Monto = monto;
+            Fecha = fecha;
+            CategoriaId = categoriaId;
+            MetodoPagoId = metodoPagoId;
+            Descripcion = descripcion;
+        }
     }
 }
