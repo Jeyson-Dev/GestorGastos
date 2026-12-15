@@ -6,5 +6,6 @@ namespace Application.Interfaces.Services
 {
     public interface IPasswordHasher
     {
+        string Hashear(string passwordPlano);
     }
 }
