@@ -35,5 +35,12 @@ namespace Api.Controllers
             var bytes = await _exportacionService.ExportarTxtAsync(ObtenerUsuarioId());
             return File(bytes, "text/plain", "gastos.txt");
         }
+
+        [HttpGet("json")]
+        public async Task<IActionResult> ExportarJson()
+        {
+            var bytes = await _exportacionService.ExportarJsonAsync(ObtenerUsuarioId());
+            return File(bytes, "application/json", "gastos.json");
+        }
     }
 }
