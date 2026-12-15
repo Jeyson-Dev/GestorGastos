@@ -574,3 +574,22 @@ tr:hover td {
 .alerta-celda {
     text-align: center;
 }
+
+.alerta-50,
+.alerta-80,
+.alerta-100,
+.alerta-Normal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    min-width: 90px;
+}
+
+.alerta-50 {
+    background: var(--warning-soft);
+    color: #bf8a00;
+}
