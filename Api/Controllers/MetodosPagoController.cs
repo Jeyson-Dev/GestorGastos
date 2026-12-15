@@ -30,5 +30,13 @@ namespace Api.Controllers
             var metodos = await _metodoPagoService.ObtenerPorUsuarioAsync(ObtenerUsuarioId());
             return Ok(metodos);
         }
+
+        // POST api/MetodosPago
+        [HttpPost]
+        public async Task<IActionResult> Crear([FromBody] MetodoPagoRequestDto dto)
+        {
+            var creado = await _metodoPagoService.CrearAsync(dto, ObtenerUsuarioId());
+            return Ok(creado);
+        }
     }
 }
