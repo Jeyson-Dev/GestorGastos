@@ -179,3 +179,9 @@ a:hover {
     width: 100%;
     max-width: 1280px;
 }
+
+.dashboard-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
