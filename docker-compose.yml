@@ -4,10 +4,17 @@ services:
     image: mcr.microsoft.com/mssql/server:2022-latest
     container_name: contenedor_sql
     environment:
-      - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD:?Define MSSQL_SA_PASSWORD en el archivo .env}
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Falta MSSQL_SA_PASSWORD. Copie .env.example a .env}
     ports:
       - "1433:1433"
+    # El backend espera a que SQL Server acepte conexiones antes de aplicar las migraciones
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -b -Q \"SELECT 1\" -o /dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
 
   # 2. BACKEND (.NET)
   backend:
@@ -16,10 +23,12 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - ConnectionStrings__DefaultConnection=Server=base_datos,1433;Database=GestorGastosDb;User Id=sa;Password=${MSSQL_SA_PASSWORD:?Define MSSQL_SA_PASSWORD en el archivo .env};TrustServerCertificate=True;
-      - Jwt__Key=${JWT_KEY:?Define JWT_KEY en el archivo .env}
+      ConnectionStrings__DefaultConnection: "Server=base_datos,1433;Database=GestorGastosDb;User Id=sa;Password=${MSSQL_SA_PASSWORD:?Falta MSSQL_SA_PASSWORD. Copie .env.example a .env};TrustServerCertificate=True;"
+      Jwt__Key: ${JWT_KEY:?Falta JWT_KEY. Copie .env.example a .env}
     depends_on:
-      - base_datos
+      base_datos:
+        condition: service_healthy
+    restart: on-failure
 
   # 3. FRONTEND (HTML/CSS/JS)
   frontend:

@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UserSecretsId>gestorgastos-api-4fc75156-635c-4436-a7a7-2f4898cfff0b</UserSecretsId>
+    <UserSecretsId>gestor-gastos-api</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
