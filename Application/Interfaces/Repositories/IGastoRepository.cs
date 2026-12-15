@@ -13,5 +13,6 @@ namespace Application.Interfaces.Repositories
         Task<IEnumerable<Gasto>> ObtenerPorCategoriaAsync(int categoriaId, int mes, int anio); // gasto acumulado por categoría
         Task AgregarAsync(Gasto gasto);
         Task AgregarRangoAsync(IEnumerable<Gasto> gastos); // para importación masiva (CU07)
+        void Eliminar(Gasto gasto);
     }
 }
