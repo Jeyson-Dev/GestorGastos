@@ -8,5 +8,6 @@ namespace Application.Interfaces.Services
     public interface IPresupuestoService
     {
         Task<IEnumerable<PresupuestoDto>> ObtenerPorUsuarioAsync(int usuarioId);
+        Task<PresupuestoDto> CrearAsync(PresupuestoRequestDto dto, int usuarioId);
     }
 }
