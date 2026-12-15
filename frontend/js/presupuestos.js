@@ -29,3 +29,23 @@ async function cargarPresupuestos() {
     </tr>
   `).join("");
 }
+
+formPresupuesto.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    mensajeErrorPr.textContent = "";
+
+    const dto = {
+        categoriaId: parseInt(document.getElementById("categoriaId").value),
+        mes: parseInt(document.getElementById("mes").value),
+        anio: parseInt(document.getElementById("anio").value),
+        montoLimite: parseFloat(document.getElementById("montoLimite").value)
+    };
+
+    try {
+        await apiFetch("/Presupuestos", "POST", dto);
+        formPresupuesto.reset();
+        await cargarPresupuestos();
+    } catch (error) {
+        mensajeErrorPr.textContent = error.message;
+    }
+});
