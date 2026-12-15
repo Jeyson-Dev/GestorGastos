@@ -201,3 +201,8 @@ a:hover {
     font-weight: 700;
     margin-bottom: 8px;
 }
+
+.page-header h1 {
+    font-size: clamp(2rem, 2vw, 2.5rem);
+    color: var(--text);
+}
