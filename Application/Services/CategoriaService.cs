@@ -17,5 +17,18 @@ namespace Application.Services
         {
             _categoriaRepository = categoriaRepository;
         }
+
+        public async Task<IEnumerable<CategoriaDto>> ObtenerPorUsuarioAsync(int usuarioId)
+        {
+            var categorias = await _categoriaRepository.ObtenerPorUsuarioAsync(usuarioId);
+
+            // Mapeo manual de Entidad -> DTO (nunca devuelves la entidad directamente)
+            return categorias.Select(c => new CategoriaDto
+            {
+                Id = c.Id,
+                Nombre = c.Nombre,
+                Activo = c.Activo
+            });
+        }
     }
 }
