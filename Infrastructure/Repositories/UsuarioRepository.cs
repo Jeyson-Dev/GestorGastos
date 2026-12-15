@@ -19,5 +19,8 @@ namespace Infrastructure.Repositories
 
         public async Task<Usuario?> ObtenerPorIdAsync(int id)
             => await _context.Usuarios.FirstOrDefaultAsync(u => u.Id == id);
+
+        public async Task<Usuario?> ObtenerPorEmailAsync(string email)
+            => await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
     }
 }
