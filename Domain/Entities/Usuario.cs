@@ -35,5 +35,13 @@ namespace Domain.Entities
             Email = email;
             PasswordHash = passwordHash;
         }
+
+        // CU03: el usuario puede cambiar su nombre
+        public void CambiarNombre(string nuevoNombre)
+        {
+            if (string.IsNullOrWhiteSpace(nuevoNombre))
+                throw new ArgumentException("El nombre es obligatorio");
+            Nombre = nuevoNombre;
+        }
     }
 }
