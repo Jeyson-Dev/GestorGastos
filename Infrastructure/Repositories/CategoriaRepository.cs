@@ -34,5 +34,8 @@ namespace Infrastructure.Repositories
 
         public async Task AgregarAsync(Categoria categoria)
             => await _context.Categorias.AddAsync(categoria);
+
+        public void Eliminar(Categoria categoria)
+            => _context.Categorias.Remove(categoria);
     }
 }
