@@ -37,5 +37,10 @@ namespace Infrastructure.Repositories
                 .Include(g => g.MetodoPago)
                 .Where(g => g.UsuarioId == usuarioId && g.Fecha.Month == mes && g.Fecha.Year == anio)
                 .ToListAsync();
+
+        public async Task<IEnumerable<Gasto>> ObtenerPorCategoriaAsync(int categoriaId, int mes, int anio)
+            => await _context.Gastos
+                .Where(g => g.CategoriaId == categoriaId && g.Fecha.Month == mes && g.Fecha.Year == anio)
+                .ToListAsync();
     }
 }
