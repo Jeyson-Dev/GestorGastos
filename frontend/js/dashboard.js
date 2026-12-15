@@ -24,3 +24,16 @@ async function cargarNombreUsuario() {
         elemento.textContent = "Bienvenido/a";
     }
 }
+
+// Carga inicial: categorías, métodos de pago y gastos existentes
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        await cargarNombreUsuario();
+        await cargarCategorias();
+        await cargarMetodosPago();
+        await cargarGastos();
+    } catch (error) {
+        console.error("Error en carga inicial:", error);
+        mensajeError.textContent = "Error al cargar datos iniciales";
+    }
+});
