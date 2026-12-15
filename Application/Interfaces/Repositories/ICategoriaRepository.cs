@@ -14,5 +14,6 @@ namespace Application.Interfaces.Repositories
         Task AgregarAsync(Categoria categoria);
         void Eliminar(Categoria categoria);
         Task GuardarCambiosAsync();
+        Task ReasignarGastosAsync(int categoriaOrigenId, int categoriaDestinoId);
     }
 }
