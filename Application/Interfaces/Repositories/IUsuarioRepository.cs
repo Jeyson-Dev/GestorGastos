@@ -7,5 +7,6 @@ namespace Application.Interfaces.Repositories
 {
     public interface IUsuarioRepository
     {
+        Task<Usuario?> ObtenerPorIdAsync(int id);
     }
 }
