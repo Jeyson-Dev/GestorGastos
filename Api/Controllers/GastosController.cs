@@ -53,5 +53,13 @@ namespace Api.Controllers
             await _gastoService.ActualizarAsync(id, dto, ObtenerUsuarioId());
             return NoContent();
         }
+
+        // DELETE api/Gastos/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Eliminar(int id)
+        {
+            await _gastoService.EliminarAsync(id, ObtenerUsuarioId());
+            return NoContent();
+        }
     }
 }
