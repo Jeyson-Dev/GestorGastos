@@ -30,5 +30,16 @@ namespace Application.Services
             var gastos = await _gastoRepository.ObtenerPorUsuarioAsync(usuarioId);
             return gastos.Select(MapearADto);
         }
+
+        public async Task<GastoDto> ObtenerPorIdAsync(int id, int usuarioId)
+        {
+            var gasto = await _gastoRepository.ObtenerPorIdAsync(id)
+                ?? throw new NotFoundException("Gasto no encontrado");
+
+            if (gasto.UsuarioId != usuarioId)
+                throw new NotFoundException("Gasto no encontrado"); // oculta existencia a otros usuarios
+
+            return MapearADto(gasto);
+        }
     }
 }
