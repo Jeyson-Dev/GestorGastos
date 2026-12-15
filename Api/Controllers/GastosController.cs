@@ -37,5 +37,13 @@ namespace Api.Controllers
             var gastos = await _gastoService.ObtenerFiltradosAsync(ObtenerUsuarioId(), categoriaId, desde, hasta);
             return Ok(gastos);
         }
+
+        // POST api/Gastos
+        [HttpPost]
+        public async Task<IActionResult> Crear([FromBody] GastoRequestDto dto)
+        {
+            var creado = await _gastoService.CrearAsync(dto, ObtenerUsuarioId());
+            return CreatedAtAction(nameof(ObtenerPorId), new { id = creado.Id }, creado);
+        }
     }
 }
