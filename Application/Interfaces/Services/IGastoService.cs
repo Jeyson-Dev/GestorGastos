@@ -11,5 +11,6 @@ namespace Application.Interfaces.Services
         Task<GastoDto> ObtenerPorIdAsync(int id, int usuarioId);
         Task<GastoDto> CrearAsync(GastoRequestDto dto, int usuarioId);
         Task ActualizarAsync(int id, GastoRequestDto dto, int usuarioId);
+        Task EliminarAsync(int id, int usuarioId);
     }
 }
