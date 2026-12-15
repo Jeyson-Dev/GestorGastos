@@ -206,3 +206,36 @@ a:hover {
     font-size: clamp(2rem, 2vw, 2.5rem);
     color: var(--text);
 }
+
+.contenedor {
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(140, 174, 221, 0.22);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.contenedor:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: rgba(77, 143, 232, 0.18);
+}
+
+.contenedor h2 {
+    margin-bottom: 18px;
+    color: var(--text);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contenedor h2::before {
+    content: "";
+    width: 6px;
+    height: 18px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--primary), var(--secondary));
+    box-shadow: 0 0 12px rgba(77, 143, 232, 0.35);
+}
