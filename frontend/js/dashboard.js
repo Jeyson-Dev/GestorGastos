@@ -163,3 +163,6 @@ async function eliminarGasto(id) {
         alert(error.message);
     }
 }
+
+// ---------- Exportaciones ----------
+function descargarExcel() { apiDescargarArchivo("/Exportaciones/excel", "gastos.xlsx"); }
