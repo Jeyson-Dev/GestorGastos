@@ -7,5 +7,6 @@ namespace Application.Interfaces.Services
 {
     public interface ICategoriaService
     {
+        Task<IEnumerable<CategoriaDto>> ObtenerPorUsuarioAsync(int usuarioId);
     }
 }
