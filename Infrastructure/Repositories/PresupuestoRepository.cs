@@ -27,5 +27,13 @@ namespace Infrastructure.Repositories
                 .Include(p => p.Categoria)
                 .Where(p => p.UsuarioId == usuarioId)
                 .ToListAsync();
+
+        public async Task<Presupuesto?> ObtenerPorCategoriaYMesAsync(int categoriaId, int mes, int anio, int usuarioId)
+            => await _context.Presupuestos
+                .FirstOrDefaultAsync(p =>
+                    p.CategoriaId == categoriaId &&
+                    p.Mes == mes &&
+                    p.Anio == anio &&
+                    p.UsuarioId == usuarioId);
     }
 }
