@@ -384,3 +384,12 @@ button[type="submit"]:hover,
     flex-direction: column;
     justify-content: center;
 }
+
+.gastos-panel {
+    min-height: 300px;
+    max-height: 620px;
+    height: 620px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
