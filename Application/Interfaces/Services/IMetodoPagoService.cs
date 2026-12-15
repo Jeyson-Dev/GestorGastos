@@ -7,5 +7,6 @@ namespace Application.Interfaces.Services
 {
     public interface IMetodoPagoService
     {
+        Task<IEnumerable<MetodoPagoDto>> ObtenerPorUsuarioAsync(int usuarioId);
     }
 }
