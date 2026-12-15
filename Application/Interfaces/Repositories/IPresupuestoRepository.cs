@@ -9,5 +9,6 @@ namespace Application.Interfaces.Repositories
     {
         Task<Presupuesto?> ObtenerPorIdAsync(int id);
         Task<IEnumerable<Presupuesto>> ObtenerPorUsuarioAsync(int usuarioId);
+        Task<Presupuesto?> ObtenerPorCategoriaYMesAsync(int categoriaId, int mes, int anio, int usuarioId); // valida duplicado (CU08)
     }
 }
