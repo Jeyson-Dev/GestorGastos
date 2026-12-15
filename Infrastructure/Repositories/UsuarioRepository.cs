@@ -25,5 +25,8 @@ namespace Infrastructure.Repositories
 
         public async Task<bool> ExisteEmailAsync(string email)
             => await _context.Usuarios.AnyAsync(u => u.Email == email);
+
+        public async Task AgregarAsync(Usuario usuario)
+            => await _context.Usuarios.AddAsync(usuario);
     }
 }
