@@ -21,10 +21,10 @@ builder.Services.AddControllers()
         options.InvalidModelStateResponseFactory = context =>
         {
             var errores = context.ModelState
-                .Where(e => e.Value.Errors.Count > 0)
+                .Where(e => e.Value!.Errors.Count > 0)
                 .ToDictionary(
                     kvp => kvp.Key,
-                    kvp => kvp.Value.Errors.Select(e => e.ErrorMessage).ToArray()
+                    kvp => kvp.Value!.Errors.Select(e => e.ErrorMessage).ToArray()
                 );
 
             return new BadRequestObjectResult(new { mensaje = "Errores de validación", errores });
