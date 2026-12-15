@@ -593,3 +593,8 @@ tr:hover td {
     background: var(--warning-soft);
     color: #bf8a00;
 }
+
+.alerta-80 {
+    background: #fff0df;
+    color: #d87825;
+}
