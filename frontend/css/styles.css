@@ -404,3 +404,9 @@ button[type="submit"]:hover,
     flex: 1;
     max-height: calc(100% - 120px);
 }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 100%;
+}
