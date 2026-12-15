@@ -1,0 +1,23 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Application.DTOs.MetodoPago;
+using Application.Interfaces.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+
+namespace Api.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    [Authorize]
+    public class MetodosPagoController : ControllerBase
+    {
+        private readonly IMetodoPagoService _metodoPagoService;
+
+        public MetodosPagoController(IMetodoPagoService metodoPagoService)
+        {
+            _metodoPagoService = metodoPagoService;
+        }
+    }
+}
