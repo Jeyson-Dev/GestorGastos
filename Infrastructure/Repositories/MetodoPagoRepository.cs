@@ -34,5 +34,8 @@ namespace Infrastructure.Repositories
 
         public async Task AgregarAsync(MetodoPago metodoPago)
             => await _context.MetodosPago.AddAsync(metodoPago);
+
+        public void Eliminar(MetodoPago metodoPago)
+            => _context.MetodosPago.Remove(metodoPago);
     }
 }
