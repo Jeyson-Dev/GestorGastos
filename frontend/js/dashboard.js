@@ -53,3 +53,15 @@ async function cargarCategorias() {
         console.error("Error cargando categorías:", error);
     }
 }
+
+async function cargarMetodosPago() {
+    try {
+        const select = document.getElementById("metodoPagoId");
+        const metodos = await apiFetch("/MetodosPago");
+        select.innerHTML = metodos
+            .map(m => `<option value="${m.id}">${m.nombre}</option>`)
+            .join("");
+    } catch (error) {
+        console.error("Error cargando métodos de pago:", error);
+    }
+}
