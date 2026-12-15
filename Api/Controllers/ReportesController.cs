@@ -18,5 +18,8 @@ namespace Api.Controllers
         {
             _reporteService = reporteService;
         }
+
+        private int ObtenerUsuarioId()
+            => int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
     }
 }
