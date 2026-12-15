@@ -57,5 +57,18 @@ namespace Application.Services
             var creado = await _presupuestoRepository.ObtenerPorIdAsync(presupuesto.Id);
             return await MapearADtoAsync(creado!);
         }
+
+        public async Task ActualizarAsync(int id, PresupuestoRequestDto dto, int usuarioId)
+        {
+            var presupuesto = await _presupuestoRepository.ObtenerPorIdAsync(id)
+                ?? throw new NotFoundException("Presupuesto no encontrado");
+
+            if (presupuesto.UsuarioId != usuarioId)
+                throw new NotFoundException("Presupuesto no encontrado");
+
+            presupuesto.ActualizarLimite(dto.MontoLimite);
+
+            await _presupuestoRepository.GuardarCambiosAsync();
+        }
     }
 }
