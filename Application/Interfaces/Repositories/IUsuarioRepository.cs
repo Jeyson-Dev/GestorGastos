@@ -8,5 +8,6 @@ namespace Application.Interfaces.Repositories
     public interface IUsuarioRepository
     {
         Task<Usuario?> ObtenerPorIdAsync(int id);
+        Task<Usuario?> ObtenerPorEmailAsync(string email); // usado en login y validar duplicados
     }
 }
