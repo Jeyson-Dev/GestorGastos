@@ -38,5 +38,13 @@ namespace Api.Controllers
             var creado = await _metodoPagoService.CrearAsync(dto, ObtenerUsuarioId());
             return Ok(creado);
         }
+
+        // PUT api/MetodosPago/5
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Actualizar(int id, [FromBody] MetodoPagoRequestDto dto)
+        {
+            await _metodoPagoService.ActualizarAsync(id, dto, ObtenerUsuarioId());
+            return NoContent();
+        }
     }
 }
