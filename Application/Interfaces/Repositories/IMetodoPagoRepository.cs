@@ -7,5 +7,6 @@ namespace Application.Interfaces.Repositories
 {
     public interface IMetodoPagoRepository
     {
+        Task<MetodoPago?> ObtenerPorIdAsync(int id);
     }
 }
