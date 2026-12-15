@@ -397,3 +397,10 @@ button[type="submit"]:hover,
 .resultado-importacion {
     margin-top: 12px;
 }
+
+.table-wrap {
+    overflow: auto;
+    border-radius: 14px;
+    flex: 1;
+    max-height: calc(100% - 120px);
+}
