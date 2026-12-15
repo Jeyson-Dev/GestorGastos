@@ -11,5 +11,6 @@ namespace Application.Interfaces.Repositories
         Task<IEnumerable<MetodoPago>> ObtenerPorUsuarioAsync(int usuarioId);
         Task<bool> ExisteNombreDuplicadoAsync(string nombre, int usuarioId, int? idExcluir = null);
         Task<bool> TieneGastosAsociadosAsync(int metodoPagoId);
+        Task AgregarAsync(MetodoPago metodoPago);
     }
 }
