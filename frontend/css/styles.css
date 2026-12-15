@@ -422,3 +422,11 @@ th {
     background: rgba(235, 247, 242, 0.6);
     font-weight: 700;
 }
+
+td {
+    padding: 13px 12px;
+    color: var(--text);
+    border-bottom: 1px solid rgba(215, 229, 251, 0.5);
+    vertical-align: middle;
+    font-size: 0.93rem;
+}
