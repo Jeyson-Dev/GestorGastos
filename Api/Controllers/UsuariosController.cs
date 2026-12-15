@@ -29,5 +29,12 @@ namespace Api.Controllers
             await _usuarioService.ActualizarPerfilAsync(ObtenerUsuarioId(), dto);
             return NoContent();
         }
+
+        [HttpPut("password")]
+        public async Task<IActionResult> CambiarPassword([FromBody] CambiarPasswordDto dto)
+        {
+            await _usuarioService.CambiarPasswordAsync(ObtenerUsuarioId(), dto);
+            return NoContent();
+        }
     }
 }
