@@ -59,3 +59,14 @@ builder.Services.AddScoped<IExcelExportador, ExcelExporter>();
 builder.Services.AddScoped<IExcelLector, ExcelReader>();
 builder.Services.AddScoped<IImportacionService, ImportacionService>();
 
+// ---------- CORS ----------
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("PermitirFrontend", policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
