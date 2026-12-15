@@ -16,5 +16,8 @@ namespace Infrastructure.Repositories
         {
             _context = context;
         }
+
+        public async Task<MetodoPago?> ObtenerPorIdAsync(int id)
+            => await _context.MetodosPago.FirstOrDefaultAsync(m => m.Id == id);
     }
 }
