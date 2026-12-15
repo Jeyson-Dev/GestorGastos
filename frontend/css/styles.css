@@ -239,3 +239,10 @@ a:hover {
     background: linear-gradient(180deg, var(--primary), var(--secondary));
     box-shadow: 0 0 12px rgba(77, 143, 232, 0.35);
 }
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.6fr);
+    gap: 24px;
+    align-items: start;
+}
