@@ -31,5 +31,8 @@ namespace Infrastructure.Repositories
 
         public async Task<bool> TieneGastosAsociadosAsync(int metodoPagoId)
             => await _context.Gastos.AnyAsync(g => g.MetodoPagoId == metodoPagoId);
+
+        public async Task AgregarAsync(MetodoPago metodoPago)
+            => await _context.MetodosPago.AddAsync(metodoPago);
     }
 }
