@@ -22,5 +22,13 @@ namespace Infrastructure.Repositories
                 .Include(g => g.Categoria)   // trae la categoría relacionada en la misma consulta
                 .Include(g => g.MetodoPago)  // evita hacer otra consulta después (N+1)
                 .FirstOrDefaultAsync(g => g.Id == id);
+
+        public async Task<IEnumerable<Gasto>> ObtenerPorUsuarioAsync(int usuarioId)
+            => await _context.Gastos
+                .Include(g => g.Categoria)
+                .Include(g => g.MetodoPago)
+                .Where(g => g.UsuarioId == usuarioId)
+                .OrderByDescending(g => g.Fecha)
+                .ToListAsync();
     }
 }
