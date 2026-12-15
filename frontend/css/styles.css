@@ -174,3 +174,8 @@ a:hover {
     display: flex;
     justify-content: center;
 }
+
+.contenido-inner {
+    width: 100%;
+    max-width: 1280px;
+}
