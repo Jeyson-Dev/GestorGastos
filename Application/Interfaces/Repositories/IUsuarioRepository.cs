@@ -11,5 +11,6 @@ namespace Application.Interfaces.Repositories
         Task<Usuario?> ObtenerPorEmailAsync(string email); // usado en login y validar duplicados
         Task<bool> ExisteEmailAsync(string email);
         Task AgregarAsync(Usuario usuario);
+        Task GuardarCambiosAsync(); // hace efectivos los cambios trackeados por EF Core
     }
 }
