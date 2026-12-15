@@ -21,5 +21,13 @@ namespace Api.Controllers
 
         private int ObtenerUsuarioId()
             => int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
+
+        // GET api/Reportes/mensual?mes=8&anio=2026
+        [HttpGet("mensual")]
+        public async Task<IActionResult> ObtenerReporteMensual([FromQuery] int mes, [FromQuery] int anio)
+        {
+            var reporte = await _reporteService.ObtenerReporteMensualAsync(ObtenerUsuarioId(), mes, anio);
+            return Ok(reporte);
+        }
     }
 }
