@@ -543,3 +543,11 @@ tr:hover td {
     padding: 9px 10px;
     border: 1px solid rgba(142, 176, 218, 0.12);
 }
+
+.bullet {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7);
+}
