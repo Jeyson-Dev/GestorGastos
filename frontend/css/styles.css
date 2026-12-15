@@ -464,3 +464,7 @@ tr:hover td {
 .report-panel {
     width: 100%;
 }
+
+.report-header {
+    margin-bottom: 22px;
+}
