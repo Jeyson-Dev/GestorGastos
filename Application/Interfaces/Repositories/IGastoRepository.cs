@@ -7,5 +7,6 @@ namespace Application.Interfaces.Repositories
 {
     public interface IGastoRepository
     {
+        Task<Gasto?> ObtenerPorIdAsync(int id);
     }
 }
