@@ -22,5 +22,11 @@ namespace Infrastructure.Repositories
 
         public async Task<IEnumerable<MetodoPago>> ObtenerPorUsuarioAsync(int usuarioId)
             => await _context.MetodosPago.Where(m => m.UsuarioId == usuarioId).ToListAsync();
+
+        public async Task<bool> ExisteNombreDuplicadoAsync(string nombre, int usuarioId, int? idExcluir = null)
+            => await _context.MetodosPago.AnyAsync(m =>
+                m.UsuarioId == usuarioId &&
+                m.Nombre.ToLower() == nombre.ToLower() &&
+                (idExcluir == null || m.Id != idExcluir));
     }
 }
