@@ -14,5 +14,13 @@ namespace Api.Controllers
         {
             _authService = authService;
         }
+
+        // POST api/Auth/registro
+        [HttpPost("registro")]
+        public async Task<IActionResult> Registrar([FromBody] RegistroUsuarioDto dto)
+        {
+            var resultado = await _authService.RegistrarAsync(dto);
+            return Ok(resultado);
+        }
     }
 }
