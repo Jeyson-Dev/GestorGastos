@@ -18,5 +18,30 @@ namespace Infrastructure.Security
         {
             _configuration = configuration;
         }
+
+        public string GenerarToken(Usuario usuario)
+        {
+            // Claims = datos que van "dentro" del token, identificando al usuario
+            var claims = new[]
+            {
+            new Claim(JwtRegisteredClaimNames.Sub, usuario.Id.ToString()),
+            new Claim(JwtRegisteredClaimNames.Email, usuario.Email),
+            new Claim("nombre", usuario.Nombre)
+        };
+
+            var clave = new SymmetricSecurityKey(
+                Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));
+            var credenciales = new SigningCredentials(clave, SecurityAlgorithms.HmacSha256);
+
+            var token = new JwtSecurityToken(
+                issuer: _configuration["Jwt:Issuer"],
+                audience: _configuration["Jwt:Audience"],
+                claims: claims,
+                expires: DateTime.UtcNow.AddHours(8), // el token expira en 8 horas
+                signingCredentials: credenciales
+            );
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
+        }
     }
 }
