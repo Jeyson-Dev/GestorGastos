@@ -82,5 +82,34 @@ namespace Application.Services
             _presupuestoRepository.Eliminar(presupuesto);
             await _presupuestoRepository.GuardarCambiosAsync();
         }
+
+        // Calcula gasto actual, porcentaje y nivel de alerta (CU08: alertas al 50%, 80% y 100%)
+        private async Task<PresupuestoDto> MapearADtoAsync(Presupuesto p)
+        {
+            var gastosDelMes = await _gastoRepository.ObtenerPorCategoriaAsync(p.CategoriaId, p.Mes, p.Anio);
+            var gastoActual = gastosDelMes.Sum(g => g.Monto);
+            var porcentaje = p.MontoLimite > 0 ? (gastoActual / p.MontoLimite) * 100 : 0;
+
+            var nivelAlerta = porcentaje switch
+            {
+                >= 100 => "100%",
+                >= 80 => "80%",
+                >= 50 => "50%",
+                _ => "Normal"
+            };
+
+            return new PresupuestoDto
+            {
+                Id = p.Id,
+                Mes = p.Mes,
+                Anio = p.Anio,
+                MontoLimite = p.MontoLimite,
+                CategoriaId = p.CategoriaId,
+                CategoriaNombre = p.Categoria.Nombre,
+                GastoActual = gastoActual,
+                PorcentajeConsumido = Math.Round(porcentaje, 2),
+                NivelAlerta = nivelAlerta
+            };
+        }
     }
 }
