@@ -503,3 +503,10 @@ tr:hover td {
 .metric-primary {
     background: linear-gradient(135deg, rgba(77, 143, 232, 0.1), rgba(126, 201, 180, 0.15));
 }
+
+.report-content-grid {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.5fr);
+    gap: 18px;
+    margin-bottom: 18px;
+}
