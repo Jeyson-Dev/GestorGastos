@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Gestor de Gastos</title>
+    <meta http-equiv="refresh" content="0; url=dashboard.html#reportes">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">Gestor Gastos</div>
+            <nav>
+                <a href="dashboard.html" class="activo">Dashboard</a>
+                <a href="categorias.html">Categorías</a>
+                <a href="metodos-pago.html">Métodos de Pago</a>
+                <a href="presupuestos.html">Presupuestos</a>
+                <a href="perfil.html">Mi Perfil</a>
+
+            </nav>
+            <button class="btn-salir" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </aside>
+
+        <main class="contenido">
+            <div class="contenido-inner">
+                <div class="contenedor">
+                    <h2>Redirigiendo al dashboard</h2>
+                    <p class="texto-secundario">La vista de reportes ahora forma parte del dashboard principal.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+</body>
+
+</html>
