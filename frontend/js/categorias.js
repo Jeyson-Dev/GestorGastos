@@ -19,3 +19,27 @@ async function cargarCategorias() {
     </tr>
   `).join("");
 }
+formCategoria.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    mensajeErrorCat.textContent = "";
+
+    const id = document.getElementById("categoriaId").value;
+    const dto = {
+        nombre: document.getElementById("nombre").value,
+        activo: document.getElementById("activo").checked
+    };
+
+    try {
+        if (id) {
+            await apiFetch(`/Categorias/${id}`, "PUT", dto);
+        } else {
+            await apiFetch("/Categorias", "POST", dto);
+        }
+        formCategoria.reset();
+        document.getElementById("categoriaId").value = "";
+        document.getElementById("activo").checked = true;
+        await cargarCategorias();
+    } catch (error) {
+        mensajeErrorCat.textContent = error.message;
+    }
+});
