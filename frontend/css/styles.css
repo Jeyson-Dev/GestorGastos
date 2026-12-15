@@ -570,3 +570,7 @@ tr:hover td {
     font-weight: 700;
     color: var(--primary-dark);
 }
+
+.alerta-celda {
+    text-align: center;
+}
