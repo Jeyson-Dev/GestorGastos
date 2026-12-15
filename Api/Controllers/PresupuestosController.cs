@@ -43,5 +43,12 @@ namespace Api.Controllers
             var creado = await _presupuestoService.CrearAsync(dto, ObtenerUsuarioId());
             return Ok(creado);
         }
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Actualizar(int id, [FromBody] PresupuestoRequestDto dto)
+        {
+            await _presupuestoService.ActualizarAsync(id, dto, ObtenerUsuarioId());
+            return NoContent();
+        }
     }
 }
