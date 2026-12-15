@@ -16,5 +16,8 @@ namespace Infrastructure.Repositories
         {
             _context = context;
         }
+
+        public async Task<Categoria?> ObtenerPorIdAsync(int id)
+            => await _context.Categorias.FirstOrDefaultAsync(c => c.Id == id);
     }
 }
