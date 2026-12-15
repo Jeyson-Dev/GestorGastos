@@ -33,5 +33,7 @@ namespace Domain.Entities
                 throw new ArgumentException("El nombre del método de pago es obligatorio");
             Nombre = nuevoNombre;
         }
+
+        public void CambiarIcono(string? nuevoIcono) => Icono = nuevoIcono;
     }
 }
