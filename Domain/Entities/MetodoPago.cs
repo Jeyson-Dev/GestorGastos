@@ -26,5 +26,12 @@ namespace Domain.Entities
             UsuarioId = usuarioId;
             Icono = icono;
         }
+
+        public void CambiarNombre(string nuevoNombre)
+        {
+            if (string.IsNullOrWhiteSpace(nuevoNombre))
+                throw new ArgumentException("El nombre del método de pago es obligatorio");
+            Nombre = nuevoNombre;
+        }
     }
 }
