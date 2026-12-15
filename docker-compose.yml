@@ -1,0 +1,11 @@
+services:
+  # 1. BASE DE DATOS SQL SERVER
+  base_datos:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: contenedor_sql
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=GestorGastos123!
+    ports:
+      - "1433:1433"
+
