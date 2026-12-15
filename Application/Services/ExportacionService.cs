@@ -17,5 +17,11 @@ namespace Application.Services
             _gastoRepository = gastoRepository;
             _excelExportador = excelExportador;
         }
+
+        public async Task<byte[]> ExportarExcelAsync(int usuarioId)
+        {
+            var gastos = await _gastoRepository.ObtenerPorUsuarioAsync(usuarioId);
+            return _excelExportador.Generar(gastos);
+        }
     }
 }
