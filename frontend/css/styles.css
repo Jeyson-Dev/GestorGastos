@@ -410,3 +410,15 @@ table {
     border-collapse: collapse;
     min-width: 100%;
 }
+
+th {
+    padding: 14px 12px;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    color: #59718f;
+    border-bottom: 2px solid rgba(46, 198, 130, 0.15);
+    background: rgba(235, 247, 242, 0.6);
+    font-weight: 700;
+}
