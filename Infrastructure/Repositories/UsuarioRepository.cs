@@ -22,5 +22,8 @@ namespace Infrastructure.Repositories
 
         public async Task<Usuario?> ObtenerPorEmailAsync(string email)
             => await _context.Usuarios.FirstOrDefaultAsync(u => u.Email == email);
+
+        public async Task<bool> ExisteEmailAsync(string email)
+            => await _context.Usuarios.AnyAsync(u => u.Email == email);
     }
 }
