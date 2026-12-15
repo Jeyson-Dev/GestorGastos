@@ -9,3 +9,14 @@ services:
     ports:
       - "1433:1433"
 
+  # 2. BACKEND (.NET)
+  backend:
+    build: .
+    container_name: contenedor_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=base_datos,1433;Database=GestorGastosDb;User Id=sa;Password=GestorGastos123!;TrustServerCertificate=True;
+    depends_on:
+      - base_datos
+
