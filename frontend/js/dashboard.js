@@ -153,3 +153,13 @@ function editarGasto(id, monto, fecha, categoriaId, metodoPagoId, descripcion) {
     document.getElementById("descripcion").value = descripcion;
     window.scrollTo(0, 0); // sube al formulario para que el usuario vea qué está editando
 }
+
+async function eliminarGasto(id) {
+    if (!confirm("¿Seguro que quieres eliminar este gasto?")) return;
+    try {
+        await apiFetch(`/Gastos/${id}`, "DELETE");
+        await cargarGastos();
+    } catch (error) {
+        alert(error.message);
+    }
+}
