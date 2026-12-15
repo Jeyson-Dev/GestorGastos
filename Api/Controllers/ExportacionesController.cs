@@ -28,5 +28,12 @@ namespace Api.Controllers
             var bytes = await _exportacionService.ExportarExcelAsync(ObtenerUsuarioId());
             return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "gastos.xlsx");
         }
+
+        [HttpGet("txt")]
+        public async Task<IActionResult> ExportarTxt()
+        {
+            var bytes = await _exportacionService.ExportarTxtAsync(ObtenerUsuarioId());
+            return File(bytes, "text/plain", "gastos.txt");
+        }
     }
 }
