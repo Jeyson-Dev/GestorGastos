@@ -10,5 +10,8 @@ namespace Application.Interfaces.Services
         Task<IEnumerable<CategoriaDto>> ObtenerPorUsuarioAsync(int usuarioId);
         Task<CategoriaDto> CrearAsync(CategoriaRequestDto dto, int usuarioId);
         Task ActualizarAsync(int id, CategoriaRequestDto dto, int usuarioId);
+        //Task EliminarAsync(int id, int usuarioId);
+        Task EliminarConReasignacionAsync(int id, int? categoriaDestinoId, int usuarioId);
+        
     }
 }
