@@ -430,3 +430,7 @@ td {
     vertical-align: middle;
     font-size: 0.93rem;
 }
+
+tr:hover td {
+    background: rgba(46, 198, 130, 0.04);
+}
