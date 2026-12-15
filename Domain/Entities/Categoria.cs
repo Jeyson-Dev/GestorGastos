@@ -34,5 +34,6 @@ namespace Domain.Entities
         }
 
         public void Desactivar() => Activo = false;
+        public void Activar() => Activo = true;
     }
 }
