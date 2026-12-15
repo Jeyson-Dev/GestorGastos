@@ -111,5 +111,20 @@ namespace Application.Services
                 NivelAlerta = nivelAlerta
             };
         }
+
+        public async Task<IEnumerable<PresupuestoDto>> ObtenerExcedidosAsync(int usuarioId, int mes, int anio)
+        {
+            var presupuestos = await _presupuestoRepository.ObtenerPorUsuarioAsync(usuarioId);
+            var delMes = presupuestos.Where(p => p.Mes == mes && p.Anio == anio);
+
+            var resultado = new List<PresupuestoDto>();
+            foreach (var p in delMes)
+            {
+                var dto = await MapearADtoAsync(p);
+                if (dto.PorcentajeConsumido >= 100) // solo los que EXCEDEN el 100%
+                    resultado.Add(dto);
+            }
+            return resultado;
+        }
     }
 }
