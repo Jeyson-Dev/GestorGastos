@@ -734,3 +734,67 @@ tr:hover td {
     color: var(--muted);
     font-size: 0.92rem;
 }
+
+.auth-info-side {
+    flex: 1;
+    padding: 52px 46px;
+    background: linear-gradient(160deg, rgba(126, 201, 180, 0.35), rgba(77, 143, 232, 0.18));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-info-side::before,
+.auth-info-side::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.8;
+}
+
+.auth-info-side::before {
+    width: 260px;
+    height: 260px;
+    background: rgba(126, 201, 180, 0.4);
+    top: -80px;
+    right: -40px;
+}
+
+.auth-info-side::after {
+    width: 240px;
+    height: 240px;
+    background: rgba(77, 143, 232, 0.28);
+    bottom: -60px;
+    left: -50px;
+}
+
+.auth-info-side h2,
+.auth-info-side .cita,
+.auth-info-side .autor {
+    position: relative;
+    z-index: 1;
+}
+
+.auth-info-side h2 {
+    font-size: clamp(2.1rem, 3vw, 2.8rem);
+    line-height: 1.2;
+    margin-bottom: 18px;
+    color: var(--text);
+}
+
+.auth-info-side .cita {
+    border-left: 3px solid var(--primary-dark);
+    padding-left: 16px;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text);
+}
+
+.auth-info-side .autor {
+    margin-top: 18px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
