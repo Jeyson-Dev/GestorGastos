@@ -51,5 +51,8 @@ namespace Infrastructure.Repositories
 
         public void Eliminar(Gasto gasto)
             => _context.Gastos.Remove(gasto);
+
+        public async Task GuardarCambiosAsync()
+            => await _context.SaveChangesAsync();
     }
 }
