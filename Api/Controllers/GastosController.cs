@@ -30,5 +30,12 @@ namespace Api.Controllers
             var gasto = await _gastoService.ObtenerPorIdAsync(id, ObtenerUsuarioId());
             return Ok(gasto);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> ObtenerTodos([FromQuery] int? categoriaId, [FromQuery] DateTime? desde, [FromQuery] DateTime? hasta)
+        {
+            var gastos = await _gastoService.ObtenerFiltradosAsync(ObtenerUsuarioId(), categoriaId, desde, hasta);
+            return Ok(gastos);
+        }
     }
 }
