@@ -43,3 +43,9 @@ formMetodo.addEventListener("submit", async (e) => {
         mensajeErrorMp.textContent = error.message;
     }
 });
+
+function editarMetodo(id, nombre, icono) {
+    document.getElementById("metodoId").value = id;
+    document.getElementById("nombre").value = nombre;
+    document.getElementById("icono").value = icono;
+}
