@@ -11,5 +11,6 @@ namespace Application.Interfaces.Services
         Task<PresupuestoDto> CrearAsync(PresupuestoRequestDto dto, int usuarioId);
         Task ActualizarAsync(int id, PresupuestoRequestDto dto, int usuarioId);
         Task EliminarAsync(int id, int usuarioId);
+        Task<IEnumerable<PresupuestoDto>> ObtenerExcedidosAsync(int usuarioId, int mes, int anio);
     }
 }
