@@ -54,5 +54,19 @@ namespace Infrastructure.Repositories
 
         public async Task GuardarCambiosAsync()
             => await _context.SaveChangesAsync();
+
+        public async Task<IEnumerable<Gasto>> ObtenerFiltradosAsync(int usuarioId, int? categoriaId, DateTime? desde, DateTime? hasta)
+        {
+            var query = _context.Gastos
+                .Include(g => g.Categoria)
+                .Include(g => g.MetodoPago)
+                .Where(g => g.UsuarioId == usuarioId);
+
+            if (categoriaId.HasValue) query = query.Where(g => g.CategoriaId == categoriaId.Value);
+            if (desde.HasValue) query = query.Where(g => g.Fecha >= desde.Value);
+            if (hasta.HasValue) query = query.Where(g => g.Fecha <= hasta.Value);
+
+            return await query.OrderByDescending(g => g.Fecha).ToListAsync();
+        }
     }
 }
