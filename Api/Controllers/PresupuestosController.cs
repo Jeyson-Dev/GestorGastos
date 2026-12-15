@@ -36,5 +36,12 @@ namespace Api.Controllers
             var excedidos = await _presupuestoService.ObtenerExcedidosAsync(ObtenerUsuarioId(), mes, anio);
             return Ok(excedidos);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> Crear([FromBody] PresupuestoRequestDto dto)
+        {
+            var creado = await _presupuestoService.CrearAsync(dto, ObtenerUsuarioId());
+            return Ok(creado);
+        }
     }
 }
