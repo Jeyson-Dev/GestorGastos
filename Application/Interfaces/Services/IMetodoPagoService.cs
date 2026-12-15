@@ -8,5 +8,6 @@ namespace Application.Interfaces.Services
     public interface IMetodoPagoService
     {
         Task<IEnumerable<MetodoPagoDto>> ObtenerPorUsuarioAsync(int usuarioId);
+        Task<MetodoPagoDto> CrearAsync(MetodoPagoRequestDto dto, int usuarioId);
     }
 }
