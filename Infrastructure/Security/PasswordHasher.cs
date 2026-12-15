@@ -7,5 +7,8 @@ namespace Infrastructure.Security
 {
     public class PasswordHasher : IPasswordHasher
     {
+        // Convierte la contraseña plana en un hash irreversible con "sal" incluida automáticamente
+        public string Hashear(string passwordPlano)
+            => BCrypt.Net.BCrypt.HashPassword(passwordPlano);
     }
 }
