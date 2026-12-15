@@ -22,5 +22,12 @@ namespace Api.Controllers
         // Extrae el Id del usuario autenticado a partir del token JWT
         private int ObtenerUsuarioId()
         => int.Parse(User.FindFirstValue(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)!);
+
+        [HttpPut("perfil")]
+        public async Task<IActionResult> ActualizarPerfil([FromBody] ActualizarPerfilDto dto)
+        {
+            await _usuarioService.ActualizarPerfilAsync(ObtenerUsuarioId(), dto);
+            return NoContent();
+        }
     }
 }
