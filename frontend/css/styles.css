@@ -166,3 +166,11 @@ a:hover {
     background: rgba(242, 127, 124, 0.16);
     transform: translateY(-2px);
 }
+
+.contenido {
+    margin-left: 240px;
+    flex: 1;
+    padding: 40px 30px;
+    display: flex;
+    justify-content: center;
+}
