@@ -25,5 +25,12 @@ namespace Domain.Entities
             UsuarioId = usuarioId;
             Activo = true; // nace activa por defecto
         }
+
+        public void CambiarNombre(string nuevoNombre)
+        {
+            if (string.IsNullOrWhiteSpace(nuevoNombre))
+                throw new ArgumentException("El nombre de la categoría es obligatorio");
+            Nombre = nuevoNombre;
+        }
     }
 }
