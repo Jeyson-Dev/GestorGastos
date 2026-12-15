@@ -36,5 +36,22 @@ namespace Application.Services
 
             return Encoding.UTF8.GetBytes(sb.ToString());
         }
+
+        public async Task<byte[]> ExportarJsonAsync(int usuarioId)
+        {
+            var gastos = await _gastoRepository.ObtenerPorUsuarioAsync(usuarioId);
+
+            var datos = gastos.Select(g => new
+            {
+                g.Fecha,
+                Categoria = g.Categoria.Nombre,
+                MetodoPago = g.MetodoPago.Nombre,
+                g.Monto,
+                g.Descripcion
+            });
+
+            var json = JsonSerializer.Serialize(datos, new JsonSerializerOptions { WriteIndented = true });
+            return Encoding.UTF8.GetBytes(json);
+        }
     }
 }
