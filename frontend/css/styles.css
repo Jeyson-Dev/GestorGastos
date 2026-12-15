@@ -603,3 +603,8 @@ tr:hover td {
     background: var(--danger-soft);
     color: #d75f5a;
 }
+
+.alerta-Normal {
+    background: var(--secondary-soft);
+    color: #2c8a67;
+}
