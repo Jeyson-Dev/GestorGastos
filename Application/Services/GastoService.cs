@@ -66,5 +66,28 @@ namespace Application.Services
             var gastoCompleto = await _gastoRepository.ObtenerPorIdAsync(gasto.Id);
             return MapearADto(gastoCompleto!);
         }
+
+        public async Task ActualizarAsync(int id, GastoRequestDto dto, int usuarioId)
+        {
+            var gasto = await _gastoRepository.ObtenerPorIdAsync(id)
+                ?? throw new NotFoundException("Gasto no encontrado");
+
+            if (gasto.UsuarioId != usuarioId)
+                throw new NotFoundException("Gasto no encontrado");
+
+            var categoria = await _categoriaRepository.ObtenerPorIdAsync(dto.CategoriaId)
+                ?? throw new ValidationException("La categoría indicada no existe");
+            if (categoria.UsuarioId != usuarioId)
+                throw new ValidationException("La categoría indicada no existe");
+
+            var metodoPago = await _metodoPagoRepository.ObtenerPorIdAsync(dto.MetodoPagoId)
+                ?? throw new ValidationException("El método de pago indicado no existe");
+            if (metodoPago.UsuarioId != usuarioId)
+                throw new ValidationException("El método de pago indicado no existe");
+
+            gasto.Actualizar(dto.Monto, dto.Fecha, dto.CategoriaId, dto.MetodoPagoId, dto.Descripcion);
+
+            await _gastoRepository.GuardarCambiosAsync();
+        }
     }
 }
