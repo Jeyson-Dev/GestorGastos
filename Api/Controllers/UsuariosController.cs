@@ -18,5 +18,9 @@ namespace Api.Controllers
         {
             _usuarioService = usuarioService;
         }
+
+        // Extrae el Id del usuario autenticado a partir del token JWT
+        private int ObtenerUsuarioId()
+        => int.Parse(User.FindFirstValue(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Sub)!);
     }
 }
