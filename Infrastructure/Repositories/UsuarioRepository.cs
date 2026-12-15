@@ -28,5 +28,8 @@ namespace Infrastructure.Repositories
 
         public async Task AgregarAsync(Usuario usuario)
             => await _context.Usuarios.AddAsync(usuario);
+
+        public async Task GuardarCambiosAsync()
+            => await _context.SaveChangesAsync();
     }
 }
