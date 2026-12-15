@@ -564,3 +564,9 @@ tr:hover td {
 .report-table-wrap {
     margin-top: 8px;
 }
+
+.porcentaje-consumido {
+    text-align: center;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
