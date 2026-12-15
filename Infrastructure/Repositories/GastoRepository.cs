@@ -30,5 +30,12 @@ namespace Infrastructure.Repositories
                 .Where(g => g.UsuarioId == usuarioId)
                 .OrderByDescending(g => g.Fecha)
                 .ToListAsync();
+
+        public async Task<IEnumerable<Gasto>> ObtenerPorUsuarioYMesAsync(int usuarioId, int mes, int anio)
+            => await _context.Gastos
+                .Include(g => g.Categoria)
+                .Include(g => g.MetodoPago)
+                .Where(g => g.UsuarioId == usuarioId && g.Fecha.Month == mes && g.Fecha.Year == anio)
+                .ToListAsync();
     }
 }
