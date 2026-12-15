@@ -499,3 +499,7 @@ tr:hover td {
     font-size: clamp(1.2rem, 2vw, 1.8rem);
     color: var(--text);
 }
+
+.metric-primary {
+    background: linear-gradient(135deg, rgba(77, 143, 232, 0.1), rgba(126, 201, 180, 0.15));
+}
