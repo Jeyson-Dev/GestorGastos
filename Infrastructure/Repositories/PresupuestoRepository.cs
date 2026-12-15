@@ -38,5 +38,8 @@ namespace Infrastructure.Repositories
 
         public async Task AgregarAsync(Presupuesto presupuesto)
             => await _context.Presupuestos.AddAsync(presupuesto);
+
+        public void Eliminar(Presupuesto presupuesto)
+            => _context.Presupuestos.Remove(presupuesto);
     }
 }
