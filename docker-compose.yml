@@ -5,7 +5,7 @@ services:
     container_name: contenedor_sql
     environment:
       - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=GestorGastos123!
+      - MSSQL_SA_PASSWORD=${MSSQL_SA_PASSWORD:?Define MSSQL_SA_PASSWORD en el archivo .env}
     ports:
       - "1433:1433"
 
@@ -16,7 +16,8 @@ services:
     ports:
       - "8080:8080"
     environment:
-      - ConnectionStrings__DefaultConnection=Server=base_datos,1433;Database=GestorGastosDb;User Id=sa;Password=GestorGastos123!;TrustServerCertificate=True;
+      - ConnectionStrings__DefaultConnection=Server=base_datos,1433;Database=GestorGastosDb;User Id=sa;Password=${MSSQL_SA_PASSWORD:?Define MSSQL_SA_PASSWORD en el archivo .env};TrustServerCertificate=True;
+      - Jwt__Key=${JWT_KEY:?Define JWT_KEY en el archivo .env}
     depends_on:
       - base_datos
 
