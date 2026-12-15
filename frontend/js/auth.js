@@ -22,3 +22,22 @@ if (formLogin) {
 
 // Solo se ejecuta si el formulario de registro existe en la página actual
 const formRegistro = document.getElementById("formRegistro");
+if (formRegistro) {
+    formRegistro.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const nombre = document.getElementById("nombre").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const mensajeError = document.getElementById("mensajeError");
+
+        try {
+            const resultado = await apiFetch("/Auth/registro", "POST", { nombre, email, password });
+            guardarToken(resultado.token);
+            guardarUsuario(nombre);
+            window.location.href = "dashboard.html";
+        } catch (error) {
+            mensajeError.textContent = error.message;
+        }
+    });
+}
