@@ -7,5 +7,6 @@ namespace Application.Interfaces.Services
     public interface IPasswordHasher
     {
         string Hashear(string passwordPlano);
+        bool Verificar(string passwordPlano, string passwordHash);
     }
 }
