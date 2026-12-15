@@ -65,3 +65,41 @@ async function cargarMetodosPago() {
         console.error("Error cargando métodos de pago:", error);
     }
 }
+
+async function cargarGastos() {
+    try {
+        const categoriaId = document.getElementById("filtroCategoria").value;
+        const desde = document.getElementById("filtroDesde").value;
+        const hasta = document.getElementById("filtroHasta").value;
+
+        const params = new URLSearchParams();
+        if (categoriaId) params.append("categoriaId", categoriaId);
+        if (desde) params.append("desde", desde);
+        if (hasta) params.append("hasta", hasta);
+
+        const gastos = await apiFetch(`/Gastos?${params.toString()}`);
+        console.log("Gastos cargados:", gastos);
+
+        if (!gastos || gastos.length === 0) {
+            tablaGastos.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 20px; color: #59718f;">No hay gastos registrados</td></tr>`;
+            return;
+        }
+
+        tablaGastos.innerHTML = gastos.map(g => `
+    <tr>
+      <td>${new Date(g.fecha).toLocaleDateString('es-ES')}</td>
+      <td>${g.categoriaNombre || 'Sin categoría'}</td>
+      <td>${g.metodoPagoNombre || 'Sin método'}</td>
+      <td>$${parseFloat(g.monto).toFixed(2)}</td>
+      <td>${g.descripcion || '-'}</td>
+      <td>
+        <button class="btn-secundario" onclick="editarGasto(${g.id}, ${g.monto}, '${g.fecha.split("T")[0]}', ${g.categoriaId}, ${g.metodoPagoId}, '${(g.descripcion || "").replace(/'/g, "\\'")}')">Editar</button>
+        <button class="btn-peligro" onclick="eliminarGasto(${g.id})">Eliminar</button>
+      </td>
+    </tr>
+  `).join("");
+    } catch (error) {
+        console.error("Error cargando gastos:", error);
+        mensajeError.textContent = "Error al cargar gastos: " + error.message;
+    }
+}
