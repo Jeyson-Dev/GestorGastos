@@ -9,5 +9,6 @@ namespace Application.Interfaces.Repositories
     {
         Task<Categoria?> ObtenerPorIdAsync(int id);
         Task<IEnumerable<Categoria>> ObtenerPorUsuarioAsync(int usuarioId);
+        Task<bool> ExisteNombreDuplicadoAsync(string nombre, int usuarioId, int? idExcluir = null); // idExcluir sirve para validar al editar
     }
 }
