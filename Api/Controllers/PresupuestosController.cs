@@ -50,5 +50,12 @@ namespace Api.Controllers
             await _presupuestoService.ActualizarAsync(id, dto, ObtenerUsuarioId());
             return NoContent();
         }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Eliminar(int id)
+        {
+            await _presupuestoService.EliminarAsync(id, ObtenerUsuarioId());
+            return NoContent();
+        }
     }
 }
