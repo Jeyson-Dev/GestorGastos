@@ -7,5 +7,6 @@ namespace Application.Interfaces.Services
 {
     public interface IAuthService
     {
+        Task<AuthResponseDto> RegistrarAsync(RegistroUsuarioDto dto); // CU01
     }
 }
