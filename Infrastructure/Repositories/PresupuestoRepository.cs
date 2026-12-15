@@ -16,5 +16,10 @@ namespace Infrastructure.Repositories
         {
             _context = context;
         }
+
+        public async Task<Presupuesto?> ObtenerPorIdAsync(int id)
+            => await _context.Presupuestos
+                .Include(p => p.Categoria)
+                .FirstOrDefaultAsync(p => p.Id == id);
     }
 }
