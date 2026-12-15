@@ -30,5 +30,13 @@ namespace Api.Controllers
             var categorias = await _categoriaService.ObtenerPorUsuarioAsync(ObtenerUsuarioId());
             return Ok(categorias);
         }
+
+        // POST api/Categorias
+        [HttpPost]
+        public async Task<IActionResult> Crear([FromBody] CategoriaRequestDto dto)
+        {
+            var creada = await _categoriaService.CrearAsync(dto, ObtenerUsuarioId());
+            return Ok(creada);
+        }
     }
 }
