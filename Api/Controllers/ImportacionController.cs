@@ -18,5 +18,8 @@ namespace Api.Controllers
         {
             _importacionService = importacionService;
         }
+
+        private int ObtenerUsuarioId()
+            => int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
     }
 }
