@@ -29,5 +29,12 @@ namespace Api.Controllers
             var presupuestos = await _presupuestoService.ObtenerPorUsuarioAsync(ObtenerUsuarioId());
             return Ok(presupuestos);
         }
+
+        [HttpGet("excedidos")]
+        public async Task<IActionResult> ObtenerExcedidos([FromQuery] int mes, [FromQuery] int anio)
+        {
+            var excedidos = await _presupuestoService.ObtenerExcedidosAsync(ObtenerUsuarioId(), mes, anio);
+            return Ok(excedidos);
+        }
     }
 }
