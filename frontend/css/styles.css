@@ -621,3 +621,37 @@ tr:hover td {
         padding: 28px 18px;
     }
 }
+
+@media (max-width: 860px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid rgba(46, 198, 130, 0.15);
+        padding: 16px 14px;
+    }
+
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .contenido {
+        margin-left: 0;
+        padding: 24px 18px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .sidebar nav a {
+        padding: 8px 11px;
+        font-size: 0.88rem;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
