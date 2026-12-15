@@ -25,3 +25,43 @@ function cerrarSesion() {
     localStorage.removeItem("usuarioNombre");
     window.location.href = "index.html";
 }
+
+// Función central: TODAS las llamadas al backend pasan por aquí.
+// Arma la URL, agrega el header Authorization automáticamente si hay token,
+// y maneja errores de forma consistente.
+async function apiFetch(endpoint, metodo = "GET", body = null) {
+    const headers = { "Content-Type": "application/json" };
+
+    const token = obtenerToken();
+    if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    const opciones = { method: metodo, headers };
+    if (body) {
+        opciones.body = JSON.stringify(body);
+    }
+
+    const respuesta = await fetch(`${API_URL}${endpoint}`, opciones);
+
+    // Si el token venció o es inválido, mandamos al login directamente
+    if (respuesta.status === 401) {
+        cerrarSesion();
+        throw new Error("Sesión expirada, inicia sesión de nuevo");
+    }
+
+    // Respuestas sin contenido (204 No Content) no traen JSON que parsear
+    if (respuesta.status === 204) {
+        return null;
+    }
+
+    const datos = await respuesta.json().catch(() => null);
+
+    if (!respuesta.ok) {
+        // El backend siempre responde errores con { mensaje, detalle } (ErrorResponseDto)
+        const mensaje = datos?.mensaje || "Ocurrió un error inesperado";
+        throw new Error(mensaje);
+    }
+
+    return datos;
+}
