@@ -21,3 +21,22 @@ formNombre.addEventListener("submit", async (e) => {
         errorEl.textContent = error.message;
     }
 });
+
+formPassword.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const errorEl = document.getElementById("mensajeErrorPassword");
+    const exitoEl = document.getElementById("mensajeExitoPassword");
+    errorEl.textContent = "";
+    exitoEl.textContent = "";
+
+    try {
+        await apiFetch("/Usuarios/password", "PUT", {
+            passwordActual: document.getElementById("passwordActual").value,
+            passwordNueva: document.getElementById("passwordNueva").value
+        });
+        exitoEl.textContent = "Contraseña actualizada correctamente";
+        formPassword.reset();
+    } catch (error) {
+        errorEl.textContent = error.message;
+    }
+});
