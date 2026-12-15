@@ -12,5 +12,6 @@ namespace Application.Interfaces.Repositories
         Task<Presupuesto?> ObtenerPorCategoriaYMesAsync(int categoriaId, int mes, int anio, int usuarioId); // valida duplicado (CU08)
         Task AgregarAsync(Presupuesto presupuesto);
         void Eliminar(Presupuesto presupuesto);
+        Task GuardarCambiosAsync();
     }
 }
