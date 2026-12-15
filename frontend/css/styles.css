@@ -510,3 +510,18 @@ tr:hover td {
     gap: 18px;
     margin-bottom: 18px;
 }
+
+.report-list-card,
+.report-chart-card {
+    background: var(--surface-alt);
+    border: 1px solid rgba(142, 176, 218, 0.18);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.report-list-card h3,
+.report-chart-card h3 {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+    color: var(--text);
+}
