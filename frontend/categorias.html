@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Categorías - Gestor de Gastos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">Gestor Gastos</div>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="categorias.html" class="activo">Categorías</a>
+                <a href="metodos-pago.html">Métodos de Pago</a>
+                <a href="presupuestos.html">Presupuestos</a>
+                <a href="perfil.html">Mi Perfil</a>
+
+            </nav>
+            <button class="btn-salir" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </aside>
+
+        <main class="contenido">
+            <div class="contenido-inner">
+
+                <div class="contenedor">
+                    <h2>Categorías</h2>
+                    <form id="formCategoria">
+                        <input type="hidden" id="categoriaId">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" required>
+                        <label><input type="checkbox" id="activo" checked style="width:auto;"> Activa</label>
+                        <button type="submit">Guardar</button>
+                    </form>
+                    <p id="mensajeError" class="error"></p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaCategorias"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/categorias.js"></script>
+</body>
+
+</html>
