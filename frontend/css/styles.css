@@ -560,3 +560,7 @@ tr:hover td {
     border-radius: 12px;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(208, 227, 255, 0.25));
 }
+
+.report-table-wrap {
+    margin-top: 8px;
+}
