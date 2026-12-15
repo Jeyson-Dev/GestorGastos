@@ -72,7 +72,9 @@ builder.Services.AddCors(options =>
 
 // ---------- Autenticación JWT ----------
 Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.DefaultInboundClaimTypeMap.Clear();
-var jwtKey = builder.Configuration["Jwt:Key"]!;
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey))
+    throw new InvalidOperationException("Falta la clave JWT. Define la variable de entorno Jwt__Key o el user-secret Jwt:Key.");
 
 builder.Services.AddAuthentication(options =>
 {
