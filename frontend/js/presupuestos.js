@@ -59,3 +59,18 @@ async function eliminarPresupuesto(id) {
         alert(error.message);
     }
 }
+
+async function cargarExcedidos() {
+    const mes = document.getElementById("mesExcedido").value;
+    const anio = document.getElementById("anioExcedido").value;
+    const excedidos = await apiFetch(`/Presupuestos/excedidos?mes=${mes}&anio=${anio}`);
+
+    document.getElementById("tablaExcedidos").innerHTML = excedidos.map(p => `
+    <tr>
+      <td>${p.categoriaNombre}</td>
+      <td>$${p.montoLimite.toFixed(2)}</td>
+      <td>$${p.gastoActual.toFixed(2)}</td>
+      <td class="alerta-100">${p.porcentajeConsumido}%</td>
+    </tr>
+  `).join("") || `<tr><td colspan="4">Ninguna categoría excede su presupuesto este mes</td></tr>`;
+}
