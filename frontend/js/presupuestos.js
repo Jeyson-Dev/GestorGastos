@@ -8,3 +8,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     await cargarCategorias();
     await cargarPresupuestos();
 });
+
+async function cargarCategorias() {
+    const select = document.getElementById("categoriaId");
+    const categorias = await apiFetch("/Categorias");
+    select.innerHTML = categorias.map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
+}
