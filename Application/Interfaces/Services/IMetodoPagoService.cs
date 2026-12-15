@@ -1,0 +1,11 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using Application.DTOs.MetodoPago;
+
+namespace Application.Interfaces.Services
+{
+    public interface IMetodoPagoService
+    {
+    }
+}
