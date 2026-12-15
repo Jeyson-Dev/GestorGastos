@@ -37,5 +37,22 @@ namespace Application.Services
 
             return new MetodoPagoDto { Id = metodoPago.Id, Nombre = metodoPago.Nombre, Icono = metodoPago.Icono };
         }
+
+        public async Task ActualizarAsync(int id, MetodoPagoRequestDto dto, int usuarioId)
+        {
+            var metodoPago = await _metodoPagoRepository.ObtenerPorIdAsync(id)
+                ?? throw new NotFoundException("Método de pago no encontrado");
+
+            if (metodoPago.UsuarioId != usuarioId)
+                throw new NotFoundException("Método de pago no encontrado");
+
+            if (await _metodoPagoRepository.ExisteNombreDuplicadoAsync(dto.Nombre, usuarioId, id))
+                throw new BusinessRuleException("Ya existe un método de pago con ese nombre");
+
+            metodoPago.CambiarNombre(dto.Nombre);
+            metodoPago.CambiarIcono(dto.Icono);
+
+            await _metodoPagoRepository.GuardarCambiosAsync();
+        }
     }
 }
