@@ -61,5 +61,51 @@ namespace Application.Services
 
             await _categoriaRepository.GuardarCambiosAsync();
         }
+
+        //public async Task EliminarAsync(int id, int usuarioId)
+        //{
+        //    var categoria = await _categoriaRepository.ObtenerPorIdAsync(id)
+        //        ?? throw new NotFoundException("Categoría no encontrada");
+
+        //    if (categoria.UsuarioId != usuarioId)
+        //        throw new NotFoundException("Categoría no encontrada");
+
+        //    // Regla 2.3: impedir eliminar categorías con gastos asociados
+        //    if (await _categoriaRepository.TieneGastosAsociadosAsync(id))
+        //        throw new BusinessRuleException("No se puede eliminar una categoría con gastos asociados");
+
+        //    _categoriaRepository.Eliminar(categoria);
+        //    await _categoriaRepository.GuardarCambiosAsync();
+        //}
+
+        public async Task EliminarConReasignacionAsync(int id, int? categoriaDestinoId, int usuarioId)
+        {
+            var categoria = await _categoriaRepository.ObtenerPorIdAsync(id)
+                ?? throw new NotFoundException("Categoría no encontrada");
+
+            if (categoria.UsuarioId != usuarioId)
+                throw new NotFoundException("Categoría no encontrada");
+
+            var tieneGastos = await _categoriaRepository.TieneGastosAsociadosAsync(id);
+
+            if (tieneGastos)
+            {
+                // Si tiene gastos, es OBLIGATORIO indicar a dónde reasignarlos
+                if (categoriaDestinoId is null)
+                    throw new BusinessRuleException("Esta categoría tiene gastos asociados. Debe indicar una categoría destino para reasignarlos.");
+
+                var destino = await _categoriaRepository.ObtenerPorIdAsync(categoriaDestinoId.Value)
+                    ?? throw new ValidationException("La categoría destino no existe");
+                if (destino.UsuarioId != usuarioId)
+                    throw new ValidationException("La categoría destino no existe");
+                if (destino.Id == categoria.Id)
+                    throw new ValidationException("La categoría destino no puede ser la misma que se elimina");
+
+                await _categoriaRepository.ReasignarGastosAsync(id, categoriaDestinoId.Value);
+            }
+
+            _categoriaRepository.Eliminar(categoria);
+            await _categoriaRepository.GuardarCambiosAsync();
+        }
     }
 }
