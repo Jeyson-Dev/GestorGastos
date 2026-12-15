@@ -12,13 +12,13 @@ namespace Domain.Entities
         public string? Descripcion { get; private set; } // opcional según CU06
 
         public int CategoriaId { get; private set; }
-        public Categoria Categoria { get; private set; }
+        public Categoria Categoria { get; private set; } = null!;
 
         public int MetodoPagoId { get; private set; }
-        public MetodoPago MetodoPago { get; private set; }
+        public MetodoPago MetodoPago { get; private set; } = null!;
 
         public int UsuarioId { get; private set; }
-        public Usuario Usuario { get; private set; }
+        public Usuario Usuario { get; private set; } = null!;
 
         private Gasto() { } // EF Core
 
