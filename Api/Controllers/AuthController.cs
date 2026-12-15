@@ -22,5 +22,13 @@ namespace Api.Controllers
             var resultado = await _authService.RegistrarAsync(dto);
             return Ok(resultado);
         }
+
+        // POST api/Auth/login
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginDto dto)
+        {
+            var resultado = await _authService.LoginAsync(dto);
+            return Ok(resultado);
+        }
     }
 }
