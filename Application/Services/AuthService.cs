@@ -21,5 +21,28 @@ namespace Application.Services
             _passwordHasher = passwordHasher;
             _tokenService = tokenService;
         }
+
+        public async Task<AuthResponseDto> RegistrarAsync(RegistroUsuarioDto dto)
+        {
+            // Regla de negocio: no permitir emails duplicados (CU01)
+            if (await _usuarioRepository.ExisteEmailAsync(dto.Email))
+                throw new BusinessRuleException("Ya existe un usuario registrado con este email");
+
+            var passwordHash = _passwordHasher.Hashear(dto.Password);
+            var usuario = new Usuario(dto.Nombre, dto.Email, passwordHash);
+
+            await _usuarioRepository.AgregarAsync(usuario);
+            await _usuarioRepository.GuardarCambiosAsync();
+
+            var token = _tokenService.GenerarToken(usuario);
+
+            return new AuthResponseDto
+            {
+                Token = token,
+                UsuarioId = usuario.Id,
+                Nombre = usuario.Nombre,
+                Email = usuario.Email
+            };
+        }
     }
 }
