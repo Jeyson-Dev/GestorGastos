@@ -103,3 +103,43 @@ async function cargarGastos() {
         mensajeError.textContent = "Error al cargar gastos: " + error.message;
     }
 }
+
+// Crear o actualizar (el mismo form sirve para ambos casos)
+formGasto.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    mensajeError.textContent = "";
+
+    const id = document.getElementById("gastoId").value;
+    const dto = {
+        monto: parseFloat(document.getElementById("monto").value),
+        fecha: document.getElementById("fecha").value,
+        categoriaId: parseInt(document.getElementById("categoriaId").value),
+        metodoPagoId: parseInt(document.getElementById("metodoPagoId").value),
+        descripcion: document.getElementById("descripcion").value || null
+    };
+
+    try {
+        console.log("Guardando gasto:", dto);
+        if (id) {
+            await apiFetch(`/Gastos/${id}`, "PUT", dto);
+            mensajeError.textContent = "✓ Gasto actualizado correctamente";
+            mensajeError.className = "exito";
+        } else {
+            await apiFetch("/Gastos", "POST", dto);
+            mensajeError.textContent = "✓ Gasto guardado correctamente";
+            mensajeError.className = "exito";
+        }
+        setTimeout(() => {
+            mensajeError.textContent = "";
+            mensajeError.className = "error";
+        }, 3000);
+        
+        formGasto.reset();
+        document.getElementById("gastoId").value = "";
+        await cargarGastos();
+    } catch (error) {
+        console.error("Error guardando gasto:", error);
+        mensajeError.textContent = "❌ Error: " + error.message;
+        mensajeError.className = "error";
+    }
+});
