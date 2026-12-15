@@ -70,3 +70,14 @@ body::after {
     right: -100px;
     bottom: -90px;
 }
+
+a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+a:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
