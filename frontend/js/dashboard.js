@@ -37,3 +37,19 @@ document.addEventListener("DOMContentLoaded", async () => {
         mensajeError.textContent = "Error al cargar datos iniciales";
     }
 });
+
+async function cargarCategorias() {
+    try {
+        const categorias = await apiFetch("/Categorias");
+        const select = document.getElementById("categoriaId");
+        select.innerHTML = categorias.filter(c => c.activo)
+            .map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
+
+        // También llena el select del filtro
+        const filtro = document.getElementById("filtroCategoria");
+        filtro.innerHTML = `<option value="">Todas</option>` +
+            categorias.map(c => `<option value="${c.id}">${c.nombre}</option>`).join("");
+    } catch (error) {
+        console.error("Error cargando categorías:", error);
+    }
+}
