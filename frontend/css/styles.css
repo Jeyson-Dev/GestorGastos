@@ -598,3 +598,8 @@ tr:hover td {
     background: #fff0df;
     color: #d87825;
 }
+
+.alerta-100 {
+    background: var(--danger-soft);
+    color: #d75f5a;
+}
