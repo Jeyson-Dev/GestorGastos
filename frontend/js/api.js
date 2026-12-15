@@ -6,3 +6,7 @@ const API_URL = "http://localhost:8080/api";
 function guardarToken(token) {
     localStorage.setItem("token", token);
 }
+
+function obtenerToken() {
+    return localStorage.getItem("token");
+}
