@@ -37,5 +37,8 @@ namespace Infrastructure.Repositories
 
         public void Eliminar(MetodoPago metodoPago)
             => _context.MetodosPago.Remove(metodoPago);
+
+        public async Task GuardarCambiosAsync()
+            => await _context.SaveChangesAsync();
     }
 }
