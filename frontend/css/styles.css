@@ -393,3 +393,7 @@ button[type="submit"]:hover,
     flex-direction: column;
     overflow: hidden;
 }
+
+.resultado-importacion {
+    margin-top: 12px;
+}
