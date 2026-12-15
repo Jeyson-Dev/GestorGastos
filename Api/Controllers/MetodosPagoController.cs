@@ -46,5 +46,13 @@ namespace Api.Controllers
             await _metodoPagoService.ActualizarAsync(id, dto, ObtenerUsuarioId());
             return NoContent();
         }
+
+        // DELETE api/MetodosPago/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Eliminar(int id)
+        {
+            await _metodoPagoService.EliminarAsync(id, ObtenerUsuarioId());
+            return NoContent();
+        }
     }
 }
