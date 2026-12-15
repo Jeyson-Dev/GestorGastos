@@ -70,5 +70,17 @@ namespace Application.Services
 
             await _presupuestoRepository.GuardarCambiosAsync();
         }
+
+        public async Task EliminarAsync(int id, int usuarioId)
+        {
+            var presupuesto = await _presupuestoRepository.ObtenerPorIdAsync(id)
+                ?? throw new NotFoundException("Presupuesto no encontrado");
+
+            if (presupuesto.UsuarioId != usuarioId)
+                throw new NotFoundException("Presupuesto no encontrado");
+
+            _presupuestoRepository.Eliminar(presupuesto);
+            await _presupuestoRepository.GuardarCambiosAsync();
+        }
     }
 }
