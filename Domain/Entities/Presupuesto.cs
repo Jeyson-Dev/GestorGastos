@@ -34,5 +34,12 @@ namespace Domain.Entities
             CategoriaId = categoriaId;
             UsuarioId = usuarioId;
         }
+
+        public void ActualizarLimite(decimal nuevoMontoLimite)
+        {
+            if (nuevoMontoLimite <= 0)
+                throw new ArgumentException("El monto límite debe ser positivo");
+            MontoLimite = nuevoMontoLimite;
+        }
     }
 }
