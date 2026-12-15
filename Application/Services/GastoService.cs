@@ -24,5 +24,11 @@ namespace Application.Services
             _categoriaRepository = categoriaRepository;
             _metodoPagoRepository = metodoPagoRepository;
         }
+
+        public async Task<IEnumerable<GastoDto>> ObtenerPorUsuarioAsync(int usuarioId)
+        {
+            var gastos = await _gastoRepository.ObtenerPorUsuarioAsync(usuarioId);
+            return gastos.Select(MapearADto);
+        }
     }
 }
