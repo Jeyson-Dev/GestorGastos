@@ -1,0 +1,39 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Domain.Entities
+{
+    public class Usuario
+    {
+        public int Id { get; private set; }
+        public string Nombre { get; private set; }
+        public string Email { get; private set; }
+        public string PasswordHash { get; private set; }
+
+        // Colecciones de navegación: EF Core las usa para saber
+        // "todo lo que le pertenece a este usuario". Se inicializan vacías
+        // para que nunca te truene un NullReferenceException si las usas
+        // antes de que EF Core las llene.
+        public ICollection<Categoria> Categorias { get; private set; } = new List<Categoria>();
+        public ICollection<MetodoPago> MetodosPago { get; private set; } = new List<MetodoPago>();
+        public ICollection<Gasto> Gastos { get; private set; } = new List<Gasto>();
+        public ICollection<Presupuesto> Presupuestos { get; private set; } = new List<Presupuesto>();
+
+        private Usuario() { } // EF Core
+
+        public Usuario(string nombre, string email, string passwordHash)
+        {
+            if (string.IsNullOrWhiteSpace(nombre))
+                throw new ArgumentException("El nombre es obligatorio");
+            if (string.IsNullOrWhiteSpace(email))
+                throw new ArgumentException("El email es obligatorio");
+            if (string.IsNullOrWhiteSpace(passwordHash))
+                throw new ArgumentException("La contraseña es obligatoria");
+
+            Nombre = nombre;
+            Email = email;
+            PasswordHash = passwordHash;
+        }
+    }
+}
