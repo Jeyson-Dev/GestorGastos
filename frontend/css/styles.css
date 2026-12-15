@@ -377,3 +377,10 @@ button[type="submit"]:hover,
     border-radius: 12px;
     color: var(--text);
 }
+
+.import-panel {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
