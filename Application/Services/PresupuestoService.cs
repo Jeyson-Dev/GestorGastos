@@ -36,5 +36,26 @@ namespace Application.Services
 
             return resultado;
         }
+
+        public async Task<PresupuestoDto> CrearAsync(PresupuestoRequestDto dto, int usuarioId)
+        {
+            var categoria = await _categoriaRepository.ObtenerPorIdAsync(dto.CategoriaId)
+                ?? throw new ValidationException("La categoría indicada no existe");
+            if (categoria.UsuarioId != usuarioId)
+                throw new ValidationException("La categoría indicada no existe");
+
+            // Regla CU08: no puede haber dos presupuestos para la misma categoría/mes/año
+            var existente = await _presupuestoRepository.ObtenerPorCategoriaYMesAsync(dto.CategoriaId, dto.Mes, dto.Anio, usuarioId);
+            if (existente is not null)
+                throw new BusinessRuleException("Ya existe un presupuesto para esta categoría en ese mes/año");
+
+            var presupuesto = new Presupuesto(dto.Mes, dto.Anio, dto.MontoLimite, dto.CategoriaId, usuarioId);
+
+            await _presupuestoRepository.AgregarAsync(presupuesto);
+            await _presupuestoRepository.GuardarCambiosAsync();
+
+            var creado = await _presupuestoRepository.ObtenerPorIdAsync(presupuesto.Id);
+            return await MapearADtoAsync(creado!);
+        }
     }
 }
