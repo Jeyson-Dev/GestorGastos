@@ -13,5 +13,6 @@ namespace Application.Interfaces.Repositories
         Task<bool> TieneGastosAsociadosAsync(int categoriaId); // regla: no eliminar si tiene gastos
         Task AgregarAsync(Categoria categoria);
         void Eliminar(Categoria categoria);
+        Task GuardarCambiosAsync();
     }
 }
