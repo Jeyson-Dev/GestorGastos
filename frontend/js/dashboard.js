@@ -168,3 +168,42 @@ async function eliminarGasto(id) {
 function descargarExcel() { apiDescargarArchivo("/Exportaciones/excel", "gastos.xlsx"); }
 function descargarTxt() { apiDescargarArchivo("/Exportaciones/txt", "gastos.txt"); }
 function descargarJson() { apiDescargarArchivo("/Exportaciones/json", "gastos.json"); }
+
+// ---------- Importación ----------
+async function importarExcel() {
+    const input = document.getElementById("archivoExcel");
+    const resultadoDiv = document.getElementById("resultadoImportacion");
+
+    if (!input.files.length) {
+        alert("Selecciona un archivo primero");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("archivo", input.files[0]);
+
+    try {
+        const token = obtenerToken();
+        const respuesta = await fetch(`${API_URL}/Importacion/excel`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` }, // OJO: sin Content-Type, el navegador lo arma solo con el boundary correcto
+            body: formData
+        });
+
+        const resultado = await respuesta.json();
+
+        resultadoDiv.innerHTML = `
+        <p>Total: ${resultado.totalFilas} | Exitosas: ${resultado.filasExitosas} | Con error: ${resultado.filasConError}</p>
+        <ul>
+        ${resultado.detalle
+                .filter(f => !f.esValida)
+                .map(f => `<li class="error">Fila ${f.numeroFila}: ${f.error}</li>`)
+                .join("")}
+      </ul>
+    `;
+
+        await cargarGastos(); // refresca la tabla con los nuevos gastos importados
+    } catch (error) {
+        resultadoDiv.innerHTML = `<p class="error">${error.message}</p>`;
+    }
+}
