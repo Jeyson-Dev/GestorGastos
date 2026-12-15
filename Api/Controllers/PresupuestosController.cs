@@ -22,5 +22,12 @@ namespace Api.Controllers
 
         private int ObtenerUsuarioId()
             => int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
+
+        [HttpGet]
+        public async Task<IActionResult> ObtenerTodos()
+        {
+            var presupuestos = await _presupuestoService.ObtenerPorUsuarioAsync(ObtenerUsuarioId());
+            return Ok(presupuestos);
+        }
     }
 }
