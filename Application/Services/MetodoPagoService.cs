@@ -24,5 +24,18 @@ namespace Application.Services
 
             return metodos.Select(m => new MetodoPagoDto { Id = m.Id, Nombre = m.Nombre, Icono = m.Icono });
         }
+
+        public async Task<MetodoPagoDto> CrearAsync(MetodoPagoRequestDto dto, int usuarioId)
+        {
+            if (await _metodoPagoRepository.ExisteNombreDuplicadoAsync(dto.Nombre, usuarioId))
+                throw new BusinessRuleException("Ya existe un método de pago con ese nombre");
+
+            var metodoPago = new MetodoPago(dto.Nombre, usuarioId, dto.Icono);
+
+            await _metodoPagoRepository.AgregarAsync(metodoPago);
+            await _metodoPagoRepository.GuardarCambiosAsync();
+
+            return new MetodoPagoDto { Id = metodoPago.Id, Nombre = metodoPago.Nombre, Icono = metodoPago.Icono };
+        }
     }
 }
