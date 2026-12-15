@@ -9,5 +9,6 @@ namespace Application.Interfaces.Repositories
     {
         Task<Usuario?> ObtenerPorIdAsync(int id);
         Task<Usuario?> ObtenerPorEmailAsync(string email); // usado en login y validar duplicados
+        Task<bool> ExisteEmailAsync(string email);
     }
 }
