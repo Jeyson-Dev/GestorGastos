@@ -360,3 +360,20 @@ button[type="submit"]:hover,
     margin-top: 0;
     min-width: 120px;
 }
+
+.upload-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 14px;
+    width: 100%;
+}
+
+.upload-box input[type="file"] {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: var(--text);
+}
