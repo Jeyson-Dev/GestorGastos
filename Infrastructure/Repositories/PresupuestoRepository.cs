@@ -35,5 +35,8 @@ namespace Infrastructure.Repositories
                     p.Mes == mes &&
                     p.Anio == anio &&
                     p.UsuarioId == usuarioId);
+
+        public async Task AgregarAsync(Presupuesto presupuesto)
+            => await _context.Presupuestos.AddAsync(presupuesto);
     }
 }
