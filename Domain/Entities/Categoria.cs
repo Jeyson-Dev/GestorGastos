@@ -7,10 +7,10 @@ namespace Domain.Entities
     public class Categoria
     {
         public int Id { get; private set; }
-        public string Nombre { get; private set; }
+        public string Nombre { get; private set; } = null!;
         public bool Activo { get; private set; }
         public int UsuarioId { get; private set; }
-        public Usuario Usuario { get; private set; }
+        public Usuario Usuario { get; private set; } = null!;
 
         public ICollection<Gasto> Gastos { get; private set; } = new List<Gasto>();
 
