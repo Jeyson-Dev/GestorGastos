@@ -21,5 +21,11 @@ namespace Infrastructure.Repositories
             => await _context.Presupuestos
                 .Include(p => p.Categoria)
                 .FirstOrDefaultAsync(p => p.Id == id);
+
+        public async Task<IEnumerable<Presupuesto>> ObtenerPorUsuarioAsync(int usuarioId)
+            => await _context.Presupuestos
+                .Include(p => p.Categoria)
+                .Where(p => p.UsuarioId == usuarioId)
+                .ToListAsync();
     }
 }
