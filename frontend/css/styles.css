@@ -246,3 +246,9 @@ a:hover {
     gap: 24px;
     align-items: start;
 }
+
+.stack-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
