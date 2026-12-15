@@ -49,3 +49,13 @@ function editarMetodo(id, nombre, icono) {
     document.getElementById("nombre").value = nombre;
     document.getElementById("icono").value = icono;
 }
+
+async function eliminarMetodo(id) {
+    if (!confirm("¿Eliminar este método de pago?")) return;
+    try {
+        await apiFetch(`/MetodosPago/${id}`, "DELETE");
+        await cargarMetodos();
+    } catch (error) {
+        alert(error.message);
+    }
+}
