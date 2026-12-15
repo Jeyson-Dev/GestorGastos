@@ -65,3 +65,21 @@ async function apiFetch(endpoint, metodo = "GET", body = null) {
 
     return datos;
 }
+
+// Para descargas de archivos (Excel, TXT) que no son JSON
+async function apiDescargarArchivo(endpoint, nombreArchivo) {
+    const token = obtenerToken();
+    const respuesta = await fetch(`${API_URL}${endpoint}`, {
+        headers: { Authorization: `Bearer ${token}` }
+    });
+
+    if (!respuesta.ok) throw new Error("No se pudo descargar el archivo");
+
+    const blob = await respuesta.blob();
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = nombreArchivo;
+    link.click();
+    window.URL.revokeObjectURL(url);
+}
