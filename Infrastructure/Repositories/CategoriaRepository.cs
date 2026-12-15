@@ -40,5 +40,13 @@ namespace Infrastructure.Repositories
 
         public async Task GuardarCambiosAsync()
             => await _context.SaveChangesAsync();
+        public async Task ReasignarGastosAsync(int categoriaOrigenId, int categoriaDestinoId)
+        {
+            var gastos = await _context.Gastos.Where(g => g.CategoriaId == categoriaOrigenId).ToListAsync();
+            foreach (var gasto in gastos)
+            {
+                gasto.CambiarCategoria(categoriaDestinoId); // ver método nuevo abajo
+            }
+        }
     }
 }
