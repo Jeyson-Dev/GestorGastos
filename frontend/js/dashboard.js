@@ -143,3 +143,13 @@ formGasto.addEventListener("submit", async (e) => {
         mensajeError.className = "error";
     }
 });
+
+function editarGasto(id, monto, fecha, categoriaId, metodoPagoId, descripcion) {
+    document.getElementById("gastoId").value = id;
+    document.getElementById("monto").value = monto;
+    document.getElementById("fecha").value = fecha;
+    document.getElementById("categoriaId").value = categoriaId;
+    document.getElementById("metodoPagoId").value = metodoPagoId;
+    document.getElementById("descripcion").value = descripcion;
+    window.scrollTo(0, 0); // sube al formulario para que el usuario vea qué está editando
+}
