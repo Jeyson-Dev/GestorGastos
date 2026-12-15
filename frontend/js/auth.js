@@ -19,3 +19,6 @@ if (formLogin) {
         }
     });
 }
+
+// Solo se ejecuta si el formulario de registro existe en la página actual
+const formRegistro = document.getElementById("formRegistro");
