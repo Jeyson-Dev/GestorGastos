@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Perfil - Gestor de Gastos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">Gestor Gastos</div>
+            <nav>
+                <a href="dashboard.html">Gastos</a>
+                <a href="categorias.html">Categorías</a>
+                <a href="metodos-pago.html">Métodos de Pago</a>
+                <a href="presupuestos.html">Presupuestos</a>
+                <a href="dashboard.html#reportes">Reportes</a>
+                <a href="perfil.html" class="activo">Mi Perfil</a>
+            </nav>
+            <button class="btn-salir" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </aside>
+
+        <main class="contenido">
+            <div class="contenido-inner">
+
+                <div class="contenedor">
+                    <h2>Cambiar Nombre</h2>
+                    <form id="formNombre">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" required>
+                        <button type="submit">Guardar Nombre</button>
+                    </form>
+                    <p id="mensajeErrorNombre" class="error"></p>
+                    <p id="mensajeExitoNombre" class="exito"></p>
+                </div>
+
+                <div class="contenedor">
+                    <h2>Cambiar Contraseña</h2>
+                    <form id="formPassword">
+                        <label>Contraseña Actual</label>
+                        <input type="password" id="passwordActual" required>
+
+                        <label>Contraseña Nueva</label>
+                        <input type="password" id="passwordNueva" required minlength="6">
+
+                        <button type="submit">Guardar Contraseña</button>
+                    </form>
+                    <p id="mensajeErrorPassword" class="error"></p>
+                    <p id="mensajeExitoPassword" class="exito"></p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/perfil.js"></script>
+</body>
+
+</html>
