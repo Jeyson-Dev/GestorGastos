@@ -52,5 +52,10 @@ namespace Domain.Entities
             MetodoPagoId = metodoPagoId;
             Descripcion = descripcion;
         }
+
+        public void CambiarCategoria(int nuevaCategoriaId)
+        {
+            CategoriaId = nuevaCategoriaId;
+        }
     }
 }
