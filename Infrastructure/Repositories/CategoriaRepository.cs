@@ -31,5 +31,8 @@ namespace Infrastructure.Repositories
 
         public async Task<bool> TieneGastosAsociadosAsync(int categoriaId)
             => await _context.Gastos.AnyAsync(g => g.CategoriaId == categoriaId);
+
+        public async Task AgregarAsync(Categoria categoria)
+            => await _context.Categorias.AddAsync(categoria);
     }
 }
