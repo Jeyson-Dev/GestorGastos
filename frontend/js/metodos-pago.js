@@ -19,3 +19,27 @@ async function cargarMetodos() {
     </tr>
   `).join("");
 }
+
+formMetodo.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    mensajeErrorMp.textContent = "";
+
+    const id = document.getElementById("metodoId").value;
+    const dto = {
+        nombre: document.getElementById("nombre").value,
+        icono: document.getElementById("icono").value || null
+    };
+
+    try {
+        if (id) {
+            await apiFetch(`/MetodosPago/${id}`, "PUT", dto);
+        } else {
+            await apiFetch("/MetodosPago", "POST", dto);
+        }
+        formMetodo.reset();
+        document.getElementById("metodoId").value = "";
+        await cargarMetodos();
+    } catch (error) {
+        mensajeErrorMp.textContent = error.message;
+    }
+});
