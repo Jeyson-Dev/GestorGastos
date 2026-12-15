@@ -101,5 +101,18 @@ namespace Application.Services
             _gastoRepository.Eliminar(gasto);
             await _gastoRepository.GuardarCambiosAsync();
         }
+
+        // Centraliza el mapeo Entidad -> DTO para no repetirlo en cada método
+        private static GastoDto MapearADto(Gasto gasto) => new()
+        {
+            Id = gasto.Id,
+            Monto = gasto.Monto,
+            Fecha = gasto.Fecha,
+            Descripcion = gasto.Descripcion,
+            CategoriaId = gasto.CategoriaId,
+            CategoriaNombre = gasto.Categoria.Nombre,
+            MetodoPagoId = gasto.MetodoPagoId,
+            MetodoPagoNombre = gasto.MetodoPago.Nombre
+        };
     }
 }
