@@ -8,5 +8,6 @@ namespace Application.Interfaces.Services
     public interface IGastoService
     {
         Task<IEnumerable<GastoDto>> ObtenerPorUsuarioAsync(int usuarioId);
+        Task<GastoDto> ObtenerPorIdAsync(int id, int usuarioId);
     }
 }
