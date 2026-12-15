@@ -44,5 +44,24 @@ namespace Application.Services
                 Email = usuario.Email
             };
         }
+
+        public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
+        {
+            var usuario = await _usuarioRepository.ObtenerPorEmailAsync(dto.Email);
+
+            // Mensaje genérico a propósito: no reveles si fue el email o el password lo incorrecto
+            if (usuario is null || !_passwordHasher.Verificar(dto.Password, usuario.PasswordHash))
+                throw new ValidationException("Email o contraseña incorrectos");
+
+            var token = _tokenService.GenerarToken(usuario);
+
+            return new AuthResponseDto
+            {
+                Token = token,
+                UsuarioId = usuario.Id,
+                Nombre = usuario.Nombre,
+                Email = usuario.Email
+            };
+        }
     }
 }
