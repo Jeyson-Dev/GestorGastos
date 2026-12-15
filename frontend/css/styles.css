@@ -468,3 +468,10 @@ tr:hover td {
 .report-header {
     margin-bottom: 22px;
 }
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(160px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
