@@ -19,5 +19,8 @@ namespace Api.Controllers
         {
             _gastoService = gastoService;
         }
+
+        private int ObtenerUsuarioId()
+            => int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
     }
 }
