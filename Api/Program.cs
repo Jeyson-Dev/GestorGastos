@@ -108,3 +108,11 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 
+// ---------- Migraciones Automáticas ----------
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<GestorGastosDbContext>();
+    dbContext.Database.Migrate();
+}
+
+app.Run();
