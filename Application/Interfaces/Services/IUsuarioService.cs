@@ -7,5 +7,6 @@ namespace Application.Interfaces.Services
 {
     public interface IUsuarioService
     {
+        Task ActualizarPerfilAsync(int usuarioId, ActualizarPerfilDto dto); // CU03
     }
 }
