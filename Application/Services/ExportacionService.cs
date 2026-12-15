@@ -23,5 +23,18 @@ namespace Application.Services
             var gastos = await _gastoRepository.ObtenerPorUsuarioAsync(usuarioId);
             return _excelExportador.Generar(gastos);
         }
+
+        public async Task<byte[]> ExportarTxtAsync(int usuarioId)
+        {
+            var gastos = await _gastoRepository.ObtenerPorUsuarioAsync(usuarioId);
+
+            var sb = new StringBuilder();
+            sb.AppendLine("Fecha\tCategoria\tMetodoPago\tMonto\tDescripcion");
+
+            foreach (var g in gastos)
+                sb.AppendLine($"{g.Fecha:yyyy-MM-dd}\t{g.Categoria.Nombre}\t{g.MetodoPago.Nombre}\t{g.Monto}\t{g.Descripcion}");
+
+            return Encoding.UTF8.GetBytes(sb.ToString());
+        }
     }
 }
