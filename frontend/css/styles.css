@@ -460,3 +460,7 @@ tr:hover td {
     color: var(--muted);
     font-size: 0.95rem;
 }
+
+.report-panel {
+    width: 100%;
+}
