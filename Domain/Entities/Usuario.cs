@@ -43,5 +43,16 @@ namespace Domain.Entities
                 throw new ArgumentException("El nombre es obligatorio");
             Nombre = nuevoNombre;
         }
+
+        // CU03: el usuario puede cambiar su contraseña.
+        // Nota: aquí recibes el HASH ya calculado, no la contraseña plana.
+        // El cálculo del hash (con IPasswordHasher) pasa en la capa Application,
+        // no aquí — Domain no debe saber CÓMO se hashea, solo que se guarda un hash.
+        public void CambiarPassword(string nuevoPasswordHash)
+        {
+            if (string.IsNullOrWhiteSpace(nuevoPasswordHash))
+                throw new ArgumentException("La contraseña es obligatoria");
+            PasswordHash = nuevoPasswordHash;
+        }
     }
 }
