@@ -32,5 +32,7 @@ namespace Domain.Entities
                 throw new ArgumentException("El nombre de la categoría es obligatorio");
             Nombre = nuevoNombre;
         }
+
+        public void Desactivar() => Activo = false;
     }
 }
