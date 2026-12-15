@@ -43,5 +43,23 @@ namespace Application.Services
 
             return new CategoriaDto { Id = categoria.Id, Nombre = categoria.Nombre, Activo = categoria.Activo };
         }
+
+        public async Task ActualizarAsync(int id, CategoriaRequestDto dto, int usuarioId)
+        {
+            var categoria = await _categoriaRepository.ObtenerPorIdAsync(id)
+                ?? throw new NotFoundException("Categoría no encontrada");
+
+            // Verifica que la categoría le pertenezca al usuario que hace el request (restricción 1.2)
+            if (categoria.UsuarioId != usuarioId)
+                throw new NotFoundException("Categoría no encontrada");
+
+            if (await _categoriaRepository.ExisteNombreDuplicadoAsync(dto.Nombre, usuarioId, id))
+                throw new BusinessRuleException("Ya existe una categoría con ese nombre");
+
+            categoria.CambiarNombre(dto.Nombre);
+            if (dto.Activo) categoria.Activar(); else categoria.Desactivar();
+
+            await _categoriaRepository.GuardarCambiosAsync();
+        }
     }
 }
