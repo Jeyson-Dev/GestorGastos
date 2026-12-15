@@ -15,3 +15,7 @@ function guardarUsuario(nombre) {
     if (!nombre) return;
     localStorage.setItem("usuarioNombre", nombre);
 }
+
+function obtenerUsuario() {
+    return localStorage.getItem("usuarioNombre") || "Usuario";
+}
