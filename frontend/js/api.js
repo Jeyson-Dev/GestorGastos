@@ -19,3 +19,9 @@ function guardarUsuario(nombre) {
 function obtenerUsuario() {
     return localStorage.getItem("usuarioNombre") || "Usuario";
 }
+
+function cerrarSesion() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("usuarioNombre");
+    window.location.href = "index.html";
+}
