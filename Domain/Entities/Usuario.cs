@@ -7,9 +7,9 @@ namespace Domain.Entities
     public class Usuario
     {
         public int Id { get; private set; }
-        public string Nombre { get; private set; }
-        public string Email { get; private set; }
-        public string PasswordHash { get; private set; }
+        public string Nombre { get; private set; } = null!;
+        public string Email { get; private set; } = null!;
+        public string PasswordHash { get; private set; } = null!;
 
         // Colecciones de navegación: EF Core las usa para saber
         // "todo lo que le pertenece a este usuario". Se inicializan vacías
