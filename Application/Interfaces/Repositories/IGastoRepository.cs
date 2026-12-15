@@ -11,5 +11,6 @@ namespace Application.Interfaces.Repositories
         Task<IEnumerable<Gasto>> ObtenerPorUsuarioAsync(int usuarioId);
         Task<IEnumerable<Gasto>> ObtenerPorUsuarioYMesAsync(int usuarioId, int mes, int anio); // para reportes y presupuestos
         Task<IEnumerable<Gasto>> ObtenerPorCategoriaAsync(int categoriaId, int mes, int anio); // gasto acumulado por categoría
+        Task AgregarAsync(Gasto gasto);
     }
 }
