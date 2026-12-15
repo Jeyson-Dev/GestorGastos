@@ -12,5 +12,6 @@ namespace Application.Interfaces.Services
         Task<GastoDto> CrearAsync(GastoRequestDto dto, int usuarioId);
         Task ActualizarAsync(int id, GastoRequestDto dto, int usuarioId);
         Task EliminarAsync(int id, int usuarioId);
+        Task<IEnumerable<GastoDto>> ObtenerFiltradosAsync(int usuarioId, int? categoriaId, DateTime? desde, DateTime? hasta);
     }
 }
