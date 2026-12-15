@@ -49,3 +49,13 @@ formPresupuesto.addEventListener("submit", async (e) => {
         mensajeErrorPr.textContent = error.message;
     }
 });
+
+async function eliminarPresupuesto(id) {
+    if (!confirm("¿Eliminar este presupuesto?")) return;
+    try {
+        await apiFetch(`/Presupuestos/${id}`, "DELETE");
+        await cargarPresupuestos();
+    } catch (error) {
+        alert(error.message);
+    }
+}
