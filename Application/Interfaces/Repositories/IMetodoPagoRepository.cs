@@ -13,5 +13,6 @@ namespace Application.Interfaces.Repositories
         Task<bool> TieneGastosAsociadosAsync(int metodoPagoId);
         Task AgregarAsync(MetodoPago metodoPago);
         void Eliminar(MetodoPago metodoPago);
+        Task GuardarCambiosAsync();
     }
 }
