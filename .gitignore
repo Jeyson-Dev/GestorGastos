@@ -1,0 +1,21 @@
+# Compilación
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Pruebas
+TestResults/
+
+# Secretos locales
+.env
+appsettings.Local.json
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
