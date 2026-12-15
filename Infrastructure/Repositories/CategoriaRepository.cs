@@ -19,5 +19,8 @@ namespace Infrastructure.Repositories
 
         public async Task<Categoria?> ObtenerPorIdAsync(int id)
             => await _context.Categorias.FirstOrDefaultAsync(c => c.Id == id);
+
+        public async Task<IEnumerable<Categoria>> ObtenerPorUsuarioAsync(int usuarioId)
+            => await _context.Categorias.Where(c => c.UsuarioId == usuarioId).ToListAsync();
     }
 }
