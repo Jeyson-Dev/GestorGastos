@@ -21,5 +21,12 @@ namespace Api.Controllers
 
         private int ObtenerUsuarioId()
             => int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
+
+        [HttpGet("excel")]
+        public async Task<IActionResult> ExportarExcel()
+        {
+            var bytes = await _exportacionService.ExportarExcelAsync(ObtenerUsuarioId());
+            return File(bytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "gastos.xlsx");
+        }
     }
 }
