@@ -49,3 +49,29 @@ function editarCategoria(id, nombre, activo) {
     document.getElementById("nombre").value = nombre;
     document.getElementById("activo").checked = activo;
 }
+
+async function eliminarCategoria(id) {
+    if (!confirm("¿Eliminar esta categoría?")) return;
+    try {
+        await apiFetch(`/Categorias/${id}`, "DELETE");
+        await cargarCategorias();
+    } catch (error) {
+        // Si el backend pide reasignación, se lo preguntamos al usuario
+        if (error.message.includes("reasignarlos")) {
+            const categorias = await apiFetch("/Categorias");
+            const opciones = categorias.filter(c => c.id !== id).map(c => `${c.id}: ${c.nombre}`).join("\n");
+            const destinoId = prompt(`${error.message}\n\nIngresa el ID de la categoría destino:\n${opciones}`);
+
+            if (destinoId) {
+                try {
+                    await apiFetch(`/Categorias/${id}?categoriaDestinoId=${destinoId}`, "DELETE");
+                    await cargarCategorias();
+                } catch (err2) {
+                    alert(err2.message);
+                }
+            }
+        } else {
+            alert(error.message);
+        }
+    }
+}
