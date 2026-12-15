@@ -22,5 +22,13 @@ namespace Api.Controllers
 
         private int ObtenerUsuarioId()
             => int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
+
+        // GET api/Categorias
+        [HttpGet]
+        public async Task<IActionResult> ObtenerTodas()
+        {
+            var categorias = await _categoriaService.ObtenerPorUsuarioAsync(ObtenerUsuarioId());
+            return Ok(categorias);
+        }
     }
 }
