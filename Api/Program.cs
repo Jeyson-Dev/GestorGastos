@@ -72,7 +72,13 @@ builder.Services.AddCors(options =>
 
 // ---------- Autenticación JWT ----------
 Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.DefaultInboundClaimTypeMap.Clear();
-var jwtKey = builder.Configuration["Jwt:Key"]!;
+var jwtKey = builder.Configuration["Jwt:Key"];
+
+// La clave no se guarda en el repositorio: llega por variable de entorno (Jwt__Key) o user-secrets.
+// HMAC-SHA256 necesita al menos 32 bytes.
+if (string.IsNullOrWhiteSpace(jwtKey) || Encoding.UTF8.GetByteCount(jwtKey) < 32)
+    throw new InvalidOperationException(
+        "Falta configurar Jwt:Key con al menos 32 caracteres. Vea la sección de configuración del README.");
 
 builder.Services.AddAuthentication(options =>
 {

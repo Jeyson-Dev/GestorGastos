@@ -1,5 +1,5 @@
 # 1. Etapa de compilación
-FROM mcr.microsoft.com/dotnet/sdk:10.0-preview AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # Copiamos las carpetas de los proyectos C#
@@ -13,7 +13,7 @@ RUN dotnet restore Api/Api.csproj
 RUN dotnet publish Api/Api.csproj -c Release -o /app/out
 
 # 2. Etapa final de ejecución
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-preview
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /app/out .
 
