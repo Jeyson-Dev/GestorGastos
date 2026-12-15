@@ -798,3 +798,13 @@ tr:hover td {
     font-size: 0.8rem;
     color: var(--muted);
 }
+
+@media (max-width: 800px) {
+    .auth-info-side {
+        display: none;
+    }
+
+    .auth-card {
+        max-width: 480px;
+    }
+}
