@@ -45,5 +45,13 @@ namespace Api.Controllers
             var creado = await _gastoService.CrearAsync(dto, ObtenerUsuarioId());
             return CreatedAtAction(nameof(ObtenerPorId), new { id = creado.Id }, creado);
         }
+
+        // PUT api/Gastos/5
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Actualizar(int id, [FromBody] GastoRequestDto dto)
+        {
+            await _gastoService.ActualizarAsync(id, dto, ObtenerUsuarioId());
+            return NoContent();
+        }
     }
 }
