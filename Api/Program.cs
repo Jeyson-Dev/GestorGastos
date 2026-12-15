@@ -35,3 +35,10 @@ builder.Services.AddControllers()
 builder.Services.AddDbContext<GestorGastosDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+// ---------- Inyección de Dependencias: Repositorios ----------
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+builder.Services.AddScoped<ICategoriaRepository, CategoriaRepository>();
+builder.Services.AddScoped<IMetodoPagoRepository, MetodoPagoRepository>();
+builder.Services.AddScoped<IGastoRepository, GastoRepository>();
+builder.Services.AddScoped<IPresupuestoRepository, PresupuestoRepository>();
+
