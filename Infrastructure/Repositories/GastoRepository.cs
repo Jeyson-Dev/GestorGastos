@@ -48,5 +48,8 @@ namespace Infrastructure.Repositories
 
         public async Task AgregarRangoAsync(IEnumerable<Gasto> gastos)
             => await _context.Gastos.AddRangeAsync(gastos); // inserción masiva para CU07
+
+        public void Eliminar(Gasto gasto)
+            => _context.Gastos.Remove(gasto);
     }
 }
