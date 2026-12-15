@@ -41,5 +41,30 @@ namespace Application.Services
 
             return MapearADto(gasto);
         }
+
+        public async Task<GastoDto> CrearAsync(GastoRequestDto dto, int usuarioId)
+        {
+            // Validación cruzada 1: la categoría debe existir Y pertenecer al usuario
+            var categoria = await _categoriaRepository.ObtenerPorIdAsync(dto.CategoriaId)
+                ?? throw new ValidationException("La categoría indicada no existe");
+            if (categoria.UsuarioId != usuarioId)
+                throw new ValidationException("La categoría indicada no existe");
+
+            // Validación cruzada 2: el método de pago debe existir Y pertenecer al usuario
+            var metodoPago = await _metodoPagoRepository.ObtenerPorIdAsync(dto.MetodoPagoId)
+                ?? throw new ValidationException("El método de pago indicado no existe");
+            if (metodoPago.UsuarioId != usuarioId)
+                throw new ValidationException("El método de pago indicado no existe");
+
+            // El monto positivo y la fecha válida se validan DENTRO del constructor de Gasto (Domain)
+            var gasto = new Gasto(dto.Monto, dto.Fecha, dto.CategoriaId, dto.MetodoPagoId, usuarioId, dto.Descripcion);
+
+            await _gastoRepository.AgregarAsync(gasto);
+            await _gastoRepository.GuardarCambiosAsync();
+
+            // Recargamos con Include para tener CategoriaNombre/MetodoPagoNombre listos
+            var gastoCompleto = await _gastoRepository.ObtenerPorIdAsync(gasto.Id);
+            return MapearADto(gastoCompleto!);
+        }
     }
 }
