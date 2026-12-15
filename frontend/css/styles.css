@@ -192,3 +192,12 @@ a:hover {
     align-items: center;
     margin-bottom: 4px;
 }
+
+.eyebrow {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12rem;
+    color: var(--primary-dark);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
