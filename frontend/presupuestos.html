@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Presupuestos - Gestor de Gastos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">Gestor Gastos</div>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="categorias.html">Categorías</a>
+                <a href="metodos-pago.html">Métodos de Pago</a>
+                <a href="presupuestos.html" class="activo">Presupuestos</a>
+                <a href="perfil.html">Mi Perfil</a>
+
+            </nav>
+            <button class="btn-salir" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </aside>
+
+        <main class="contenido">
+            <div class="contenido-inner">
+
+                <div class="contenedor">
+                    <h2>Presupuesto por Categoría</h2>
+                    <form id="formPresupuesto">
+                        <label>Categoría</label>
+                        <select id="categoriaId" required></select>
+
+                        <label>Mes (1-12)</label>
+                        <input type="number" id="mes" min="1" max="12" required>
+
+                        <label>Año</label>
+                        <input type="number" id="anio" min="2000" required>
+
+                        <label>Monto Límite</label>
+                        <input type="number" id="montoLimite" step="0.01" required>
+
+                        <button type="submit">Guardar Presupuesto</button>
+                    </form>
+                    <p id="mensajeError" class="error"></p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Categoría</th>
+                                <th>Mes/Año</th>
+                                <th>Límite</th>
+                                <th>Gastado</th>
+                                <th>%</th>
+                                <th>Alerta</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaPresupuestos"></tbody>
+                    </table>
+                </div>
+                <div class="contenedor">
+                    <h2>Categorías que Exceden el Presupuesto</h2>
+                    <div>
+                        <label>Mes</label>
+                        <input type="number" id="mesExcedido" min="1" max="12" value="8">
+                        <label>Año</label>
+                        <input type="number" id="anioExcedido" value="2026">
+                        <button class="btn-secundario" onclick="cargarExcedidos()">Consultar</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Categoría</th>
+                                <th>Límite</th>
+                                <th>Gastado</th>
+                                <th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaExcedidos"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/presupuestos.js"></script>
+</body>
+
+</html>
