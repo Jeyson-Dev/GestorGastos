@@ -46,3 +46,16 @@ builder.Services.AddScoped<IPresupuestoRepository, PresupuestoRepository>();
 builder.Services.AddScoped<IPasswordHasher, PasswordHasher>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 
+// ---------- Inyección de Dependencias: Services de negocio ----------
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddScoped<ICategoriaService, CategoriaService>();
+builder.Services.AddScoped<IMetodoPagoService, MetodoPagoService>();
+builder.Services.AddScoped<IGastoService, GastoService>();
+builder.Services.AddScoped<IPresupuestoService, PresupuestoService>();
+builder.Services.AddScoped<IReporteService, ReporteService>();
+builder.Services.AddScoped<IExportacionService, ExportacionService>();
+builder.Services.AddScoped<IExcelExportador, ExcelExporter>();
+builder.Services.AddScoped<IExcelLector, ExcelReader>();
+builder.Services.AddScoped<IImportacionService, ImportacionService>();
+
