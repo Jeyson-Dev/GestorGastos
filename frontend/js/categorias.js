@@ -43,3 +43,9 @@ formCategoria.addEventListener("submit", async (e) => {
         mensajeErrorCat.textContent = error.message;
     }
 });
+
+function editarCategoria(id, nombre, activo) {
+    document.getElementById("categoriaId").value = id;
+    document.getElementById("nombre").value = nombre;
+    document.getElementById("activo").checked = activo;
+}
