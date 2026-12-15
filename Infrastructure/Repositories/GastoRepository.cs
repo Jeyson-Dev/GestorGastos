@@ -42,5 +42,8 @@ namespace Infrastructure.Repositories
             => await _context.Gastos
                 .Where(g => g.CategoriaId == categoriaId && g.Fecha.Month == mes && g.Fecha.Year == anio)
                 .ToListAsync();
+
+        public async Task AgregarAsync(Gasto gasto)
+            => await _context.Gastos.AddAsync(gasto);
     }
 }
