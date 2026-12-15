@@ -167,3 +167,4 @@ async function eliminarGasto(id) {
 // ---------- Exportaciones ----------
 function descargarExcel() { apiDescargarArchivo("/Exportaciones/excel", "gastos.xlsx"); }
 function descargarTxt() { apiDescargarArchivo("/Exportaciones/txt", "gastos.txt"); }
+function descargarJson() { apiDescargarArchivo("/Exportaciones/json", "gastos.json"); }
