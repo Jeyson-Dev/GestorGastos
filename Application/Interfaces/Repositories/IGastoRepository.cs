@@ -15,5 +15,6 @@ namespace Application.Interfaces.Repositories
         Task AgregarRangoAsync(IEnumerable<Gasto> gastos); // para importación masiva (CU07)
         void Eliminar(Gasto gasto);
         Task GuardarCambiosAsync();
+        Task<IEnumerable<Gasto>> ObtenerFiltradosAsync(int usuarioId, int? categoriaId, DateTime? desde, DateTime? hasta);
     }
 }
