@@ -10,3 +10,8 @@ function guardarToken(token) {
 function obtenerToken() {
     return localStorage.getItem("token");
 }
+
+function guardarUsuario(nombre) {
+    if (!nombre) return;
+    localStorage.setItem("usuarioNombre", nombre);
+}
