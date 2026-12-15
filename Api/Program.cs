@@ -97,3 +97,14 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
+// ---------- Pipeline HTTP ----------
+app.UseCors("PermitirFrontend");
+app.UseMiddleware<ExceptionMiddleware>();
+
+// Se comenta la redirección a HTTPS para compatibilidad dentro de contenedores Docker
+// app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+
