@@ -9,5 +9,6 @@ namespace Application.Interfaces.Repositories
     {
         Task<Gasto?> ObtenerPorIdAsync(int id);
         Task<IEnumerable<Gasto>> ObtenerPorUsuarioAsync(int usuarioId);
+        Task<IEnumerable<Gasto>> ObtenerPorUsuarioYMesAsync(int usuarioId, int mes, int anio); // para reportes y presupuestos
     }
 }
