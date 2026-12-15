@@ -38,5 +38,13 @@ namespace Api.Controllers
             var creada = await _categoriaService.CrearAsync(dto, ObtenerUsuarioId());
             return Ok(creada);
         }
+
+        // PUT api/Categorias/5
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Actualizar(int id, [FromBody] CategoriaRequestDto dto)
+        {
+            await _categoriaService.ActualizarAsync(id, dto, ObtenerUsuarioId());
+            return NoContent();
+        }
     }
 }
