@@ -12,10 +12,10 @@ namespace Domain.Entities
         public decimal MontoLimite { get; private set; }
 
         public int CategoriaId { get; private set; }
-        public Categoria Categoria { get; private set; }
+        public Categoria Categoria { get; private set; } = null!;
 
         public int UsuarioId { get; private set; }
-        public Usuario Usuario { get; private set; }
+        public Usuario Usuario { get; private set; } = null!;
 
         private Presupuesto() { } // EF Core
 
