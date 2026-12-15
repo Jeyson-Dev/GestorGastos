@@ -83,3 +83,46 @@ async function cargarReporte() {
         div.innerHTML = `<p class="error">${error.message}</p>`;
     }
 }
+
+function dibujarGraficaPastel(canvas, datos) {
+    const ctx = canvas.getContext("2d");
+    const width = canvas.clientWidth || 420;
+    const height = canvas.clientHeight || 220;
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    ctx.clearRect(0, 0, width, height);
+
+    const total = datos.reduce((s, item) => s + (item.total || 0), 0) || 1;
+    const centerX = width / 2;
+    const centerY = height / 2;
+    const radius = Math.min(width, height) * 0.32;
+    const innerRadius = radius * 0.56;
+    const palette = ["#86b8ff", "#7ec9b4", "#f9c97b", "#d7a9ff", "#f7a7b9", "#8fd7d2"];
+
+    let startAngle = -Math.PI / 2;
+
+    datos.forEach((item, index) => {
+        const sliceAngle = (item.total / total) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, startAngle, startAngle + sliceAngle);
+        ctx.closePath();
+        ctx.fillStyle = palette[index % palette.length];
+        ctx.fill();
+        startAngle += sliceAngle;
+    });
+
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, innerRadius, 0, Math.PI * 2);
+    ctx.fillStyle = "#f3f9ff";
+    ctx.fill();
+
+    ctx.fillStyle = "#2e4e76";
+    ctx.font = "bold 18px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText("$" + total.toFixed(0), centerX, centerY + 6);
+}
