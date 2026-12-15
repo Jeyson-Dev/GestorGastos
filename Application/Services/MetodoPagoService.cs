@@ -54,5 +54,20 @@ namespace Application.Services
 
             await _metodoPagoRepository.GuardarCambiosAsync();
         }
+
+        public async Task EliminarAsync(int id, int usuarioId)
+        {
+            var metodoPago = await _metodoPagoRepository.ObtenerPorIdAsync(id)
+                ?? throw new NotFoundException("Método de pago no encontrado");
+
+            if (metodoPago.UsuarioId != usuarioId)
+                throw new NotFoundException("Método de pago no encontrado");
+
+            if (await _metodoPagoRepository.TieneGastosAsociadosAsync(id))
+                throw new BusinessRuleException("No se puede eliminar un método de pago con gastos asociados");
+
+            _metodoPagoRepository.Eliminar(metodoPago);
+            await _metodoPagoRepository.GuardarCambiosAsync();
+        }
     }
 }
