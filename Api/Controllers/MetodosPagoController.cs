@@ -22,5 +22,13 @@ namespace Api.Controllers
 
         private int ObtenerUsuarioId()
             => int.Parse(User.FindFirstValue(JwtRegisteredClaimNames.Sub)!);
+
+        // GET api/MetodosPago
+        [HttpGet]
+        public async Task<IActionResult> ObtenerTodos()
+        {
+            var metodos = await _metodoPagoService.ObtenerPorUsuarioAsync(ObtenerUsuarioId());
+            return Ok(metodos);
+        }
     }
 }
