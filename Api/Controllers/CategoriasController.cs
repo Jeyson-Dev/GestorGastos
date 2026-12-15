@@ -46,5 +46,13 @@ namespace Api.Controllers
             await _categoriaService.ActualizarAsync(id, dto, ObtenerUsuarioId());
             return NoContent();
         }
+
+        // DELETE api/Categorias/5
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Eliminar(int id, [FromQuery] int? categoriaDestinoId)
+        {
+            await _categoriaService.EliminarConReasignacionAsync(id, categoriaDestinoId, ObtenerUsuarioId());
+            return NoContent();
+        }
     }
 }
