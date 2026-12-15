@@ -41,5 +41,8 @@ namespace Infrastructure.Repositories
 
         public void Eliminar(Presupuesto presupuesto)
             => _context.Presupuestos.Remove(presupuesto);
+
+        public async Task GuardarCambiosAsync()
+            => await _context.SaveChangesAsync();
     }
 }
