@@ -114,5 +114,11 @@ namespace Application.Services
             MetodoPagoId = gasto.MetodoPagoId,
             MetodoPagoNombre = gasto.MetodoPago.Nombre
         };
+
+        public async Task<IEnumerable<GastoDto>> ObtenerFiltradosAsync(int usuarioId, int? categoriaId, DateTime? desde, DateTime? hasta)
+        {
+            var gastos = await _gastoRepository.ObtenerFiltradosAsync(usuarioId, categoriaId, desde, hasta);
+            return gastos.Select(MapearADto);
+        }
     }
 }
