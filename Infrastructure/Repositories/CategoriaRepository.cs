@@ -22,5 +22,11 @@ namespace Infrastructure.Repositories
 
         public async Task<IEnumerable<Categoria>> ObtenerPorUsuarioAsync(int usuarioId)
             => await _context.Categorias.Where(c => c.UsuarioId == usuarioId).ToListAsync();
+
+        public async Task<bool> ExisteNombreDuplicadoAsync(string nombre, int usuarioId, int? idExcluir = null)
+            => await _context.Categorias.AnyAsync(c =>
+                c.UsuarioId == usuarioId &&
+                c.Nombre.ToLower() == nombre.ToLower() &&
+                (idExcluir == null || c.Id != idExcluir)); // al editar, no te compares contigo mismo
     }
 }
