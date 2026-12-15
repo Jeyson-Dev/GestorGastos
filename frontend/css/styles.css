@@ -444,3 +444,14 @@ tr:hover td {
     margin-top: 12px;
     font-size: 0.92rem;
 }
+
+.exito {
+    color: #6EE7B7;
+    margin-top: 10px;
+    font-size: 13px;
+    background: rgba(16, 185, 129, 0.12);
+    padding: 9px 13px;
+    border-radius: 8px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    backdrop-filter: blur(8px);
+}
