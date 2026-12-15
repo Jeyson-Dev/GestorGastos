@@ -808,3 +808,7 @@ tr:hover td {
         max-width: 480px;
     }
 }
+
+.auth-form-side label {
+    margin-top: 14px;
+}
