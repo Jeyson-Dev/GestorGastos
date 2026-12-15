@@ -333,3 +333,14 @@ button[type="submit"]:hover,
     background: #29b874;
     box-shadow: 0 14px 30px rgba(41, 184, 116, 0.28);
 }
+
+.btn-secundario {
+    background: #ebf7f2;
+    color: var(--text);
+    border: 1px solid rgba(115, 195, 150, 0.25);
+}
+
+.btn-secundario:hover {
+    background: #dff8ee;
+    border-color: rgba(47, 198, 130, 0.4);
+}
