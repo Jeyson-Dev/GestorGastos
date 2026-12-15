@@ -31,3 +31,7 @@ builder.Services.AddControllers()
         };
     });
 
+// ---------- Entity Framework Core ----------
+builder.Services.AddDbContext<GestorGastosDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
