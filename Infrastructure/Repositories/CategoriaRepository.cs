@@ -37,5 +37,8 @@ namespace Infrastructure.Repositories
 
         public void Eliminar(Categoria categoria)
             => _context.Categorias.Remove(categoria);
+
+        public async Task GuardarCambiosAsync()
+            => await _context.SaveChangesAsync();
     }
 }
