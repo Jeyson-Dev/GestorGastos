@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Gestor de Gastos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">Gestor Gastos</div>
+            <nav>
+                <a href="dashboard.html" class="activo">Dashboard</a>
+                <a href="categorias.html">Categorías</a>
+                <a href="metodos-pago.html">Métodos de Pago</a>
+                <a href="presupuestos.html">Presupuestos</a>
+                <a href="perfil.html">Mi Perfil</a>
+
+            </nav>
+            <button class="btn-salir" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </aside>
+
+        <main class="contenido">
+            <div class="contenido-inner dashboard-shell">
+                <header class="page-header">
+                    <div>
+                        <p id="bienvenidaUsuario" class="eyebrow">Bienvenido/a</p>
+                        <p class="eyebrow">Panel financiero</p>
+                        <h1>Dashboard</h1>
+                    </div>
+                </header>
+
+                <div class="dashboard-grid">
+                    <div class="stack-column">
+                        <div class="contenedor">
+                            <h2>Registrar gasto</h2>
+                            <form id="formGasto">
+                                <input type="hidden" id="gastoId">
+
+                                <label>Monto</label>
+                                <input type="number" id="monto" step="0.01" min="0" placeholder="0.00" required>
+
+                                <label>Fecha</label>
+                                <input type="date" id="fecha" required>
+
+                                <label>Categoría</label>
+                                <select id="categoriaId" required></select>
+
+                                <label>Método de Pago</label>
+                                <select id="metodoPagoId" required></select>
+
+                                <label>Descripción (opcional)</label>
+                                <input type="text" id="descripcion" placeholder="Ej. supermercado, transporte...">
+
+                                <button type="submit">Guardar gasto</button>
+                            </form>
+                            <p id="mensajeError" class="error"></p>
+                        </div>
+                    </div>
+
+                    <div class="contenedor gastos-panel">
+                        <div class="panel-header-row">
+                            <h2>Mis gastos</h2>
+                            <div class="export-actions">
+                                <button class="btn-secundario" onclick="descargarExcel()">Excel</button>
+                                <button class="btn-secundario" onclick="descargarTxt()">TXT</button>
+                                <button class="btn-secundario" onclick="descargarJson()">JSON</button>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:10px; align-items:flex-end; margin-bottom:10px;">
+                            <div style="flex:1;">
+                                <label>Filtrar por Categoría</label>
+                                <select id="filtroCategoria">
+                                    <option value="">Todas</option>
+                                </select>
+                            </div>
+                            <div style="flex:1;">
+                                <label>Desde</label>
+                                <input type="date" id="filtroDesde">
+                            </div>
+                            <div style="flex:1;">
+                                <label>Hasta</label>
+                                <input type="date" id="filtroHasta">
+                            </div>
+                            <button class="btn-secundario" onclick="cargarGastos()">Filtrar</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Categoría</th>
+                                        <th>Método</th>
+                                        <th>Monto</th>
+                                        <th>Descripción</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaGastos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contenedor report-panel" id="reportes">
+                    <div class="panel-header-row report-header">
+                        <h2>Reportes mensuales</h2>
+                        <div class="report-filters">
+                            <input type="number" id="mes" min="1" max="12" value="8" aria-label="Mes">
+                            <input type="number" id="anio" value="2026" aria-label="Año">
+                            <button class="btn-primario compact" id="consultarReporte" type="button">Consultar</button>
+                        </div>
+                    </div>
+
+                    <div id="resultadoReporte" class="resultado-reporte"></div>
+                </div>
+
+                <div class="contenedor import-panel">
+                    <h2>Importar gastos</h2>
+                    <div class="upload-box">
+                        <input type="file" id="archivoExcel" accept=".xlsx">
+                        <button class="btn-secundario" onclick="importarExcel()">Importar</button>
+                    </div>
+                    <div id="resultadoImportacion" class="resultado-importacion"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/reportes.js"></script>
+</body>
+
+</html>
