@@ -20,3 +20,11 @@ services:
     depends_on:
       - base_datos
 
+  # 3. FRONTEND (HTML/CSS/JS)
+  frontend:
+    build: ./frontend
+    container_name: contenedor_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
