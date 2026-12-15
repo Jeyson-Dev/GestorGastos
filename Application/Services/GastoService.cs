@@ -89,5 +89,17 @@ namespace Application.Services
 
             await _gastoRepository.GuardarCambiosAsync();
         }
+
+        public async Task EliminarAsync(int id, int usuarioId)
+        {
+            var gasto = await _gastoRepository.ObtenerPorIdAsync(id)
+                ?? throw new NotFoundException("Gasto no encontrado");
+
+            if (gasto.UsuarioId != usuarioId)
+                throw new NotFoundException("Gasto no encontrado");
+
+            _gastoRepository.Eliminar(gasto);
+            await _gastoRepository.GuardarCambiosAsync();
+        }
     }
 }
