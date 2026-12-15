@@ -18,5 +18,14 @@ namespace Application.Services
             _usuarioRepository = usuarioRepository;
             _passwordHasher = passwordHasher;
         }
+
+        public async Task ActualizarPerfilAsync(int usuarioId, ActualizarPerfilDto dto)
+        {
+            var usuario = await _usuarioRepository.ObtenerPorIdAsync(usuarioId)
+                ?? throw new NotFoundException("Usuario no encontrado");
+
+            usuario.CambiarNombre(dto.Nombre); // la validación del nombre vive en la entidad
+            await _usuarioRepository.GuardarCambiosAsync();
+        }
     }
 }
