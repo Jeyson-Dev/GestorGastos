@@ -28,5 +28,8 @@ namespace Infrastructure.Repositories
                 m.UsuarioId == usuarioId &&
                 m.Nombre.ToLower() == nombre.ToLower() &&
                 (idExcluir == null || m.Id != idExcluir));
+
+        public async Task<bool> TieneGastosAsociadosAsync(int metodoPagoId)
+            => await _context.Gastos.AnyAsync(g => g.MetodoPagoId == metodoPagoId);
     }
 }
