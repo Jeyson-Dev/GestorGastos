@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Métodos de Pago - Gestor de Gastos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="logo">Gestor Gastos</div>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="categorias.html">Categorías</a>
+                <a href="metodos-pago.html" class="activo">Métodos de Pago</a>
+                <a href="presupuestos.html">Presupuestos</a>
+                <a href="perfil.html">Mi Perfil</a>
+
+            </nav>
+            <button class="btn-salir" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </aside>
+
+        <main class="contenido">
+            <div class="contenido-inner">
+
+                <div class="contenedor">
+                    <h2>Métodos de Pago</h2>
+                    <form id="formMetodo">
+                        <input type="hidden" id="metodoId">
+                        <label>Nombre</label>
+                        <input type="text" id="nombre" required>
+                        <label>Ícono (opcional, ej. emoji)</label>
+                        <input type="text" id="icono">
+                        <button type="submit">Guardar</button>
+                    </form>
+                    <p id="mensajeError" class="error"></p>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ícono</th>
+                                <th>Nombre</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaMetodos"></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/metodos-pago.js"></script>
+</body>
+
+</html>
